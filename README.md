@@ -23,35 +23,8 @@ outputs a ready-to-submit `.patch` file.
 
 ### Architecture
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                   Claude Code (CLI)                         │
-│                                                             │
-│  /syzkaller-crash-fix <kernel> <syzkaller> <crash>          │
-│       │                                                     │
-│       ▼                                                     │
-│  ┌──────────┐   ┌──────────┐   ┌──────────┐               │
-│  │ Agent 1  │   │ Agent 2  │   │ Agent 3  │  ← Parallel   │
-│  │ Code     │   │ Context  │   │ Syzkaller│               │
-│  │ Analysis │   │ Analysis │   │ Analysis │               │
-│  └──────────┘   └──────────┘   └──────────┘               │
-│       │              │              │                       │
-│       └──────────────┴──────────────┘                       │
-│                      │                                      │
-│                      ▼                                      │
-│  ┌──────────────────────────┐                              │
-│  │ Root Cause Analysis &    │                              │
-│  │ Fix Design (Sequential   │                              │
-│  │ Thinking)                │                              │
-│  └──────────────────────────┘                              │
-│                      │                                      │
-│                      ▼                                      │
-│  ┌──────────────────────────┐                              │
-│  │ Apply Fix & Generate     │                              │
-│  │ Patch (git format-patch) │                              │
-│  └──────────────────────────┘                              │
-└─────────────────────────────────────────────────────────────┘
-```
+<img width="1535" height="1024" alt="image" src="https://github.com/user-attachments/assets/56514c73-f27b-461a-849c-1e7ad80fd444" />
+
 
 ---
 
