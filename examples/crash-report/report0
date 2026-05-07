@@ -1,0 +1,68 @@
+------------[ cut here ]------------
+WARNING: arch/riscv/kvm/vcpu_sbi_sta.c:49 at kvm_riscv_vcpu_record_steal_time+0x10ce/0x15e4 arch/riscv/kvm/vcpu_sbi_sta.c:49, CPU#0: syz.2.1006/10340
+Modules linked in:
+CPU: 0 UID: 0 PID: 10340 Comm: syz.2.1006 Tainted: G        W           7.1.0-rc1 #1 PREEMPT 
+Tainted: [W]=WARN
+Hardware name: riscv-virtio,qemu (DT)
+epc : kvm_riscv_vcpu_record_steal_time+0x10ce/0x15e4 arch/riscv/kvm/vcpu_sbi_sta.c:49
+ ra : kvm_riscv_vcpu_record_steal_time+0x10ce/0x15e4 arch/riscv/kvm/vcpu_sbi_sta.c:49
+epc : ffffffff8013af8e ra : ffffffff8013af8e sp : ff200000023e7970
+ gp : ffffffff8a395420 tp : ff60000084e98000 t0 : 0000000000000000
+ t1 : ffebffff101ff1a1 t2 : 0000000200000022 s0 : ff200000023e7aa0
+ s1 : ffffffffffff8000 a0 : 0000000000000006 a1 : ff60000000000000
+ a2 : 0000000000080000 a3 : ffffffff8013af8e a4 : ff20000006769e80
+ a5 : 000000000000fe80 a6 : 0000000000000003 a7 : ff60000080ff8d0b
+ s2 : ff600000b3db0000 s3 : ff200000023e7a20 s4 : ff600000b3db27e0
+ s5 : ff600000b3db27d8 s6 : 1fe400000047cf34 s7 : 1fec0000167b64fb
+ s8 : ff60000000000000 s9 : ff60000000000000 s10: 000ffffffffffff8
+ s11: 1fec0000167b64fc t3 : ee58c1be00000000 t4 : ffebffff101ff1a1
+ t5 : ffebffff101ff1a2 t6 : 0000000000000002 ssp : 0000000000000000
+status: 0000000200000120 badaddr: ffffffff8013af8e cause: 0000000000000003
+[<ffffffff8013af8e>] kvm_riscv_vcpu_record_steal_time+0x10ce/0x15e4 arch/riscv/kvm/vcpu_sbi_sta.c:49
+[<ffffffff80121738>] kvm_riscv_check_vcpu_requests arch/riscv/kvm/vcpu.c:703 [inline]
+[<ffffffff80121738>] kvm_arch_vcpu_ioctl_run+0x16e8/0x3214 arch/riscv/kvm/vcpu.c:885
+[<ffffffff800da992>] kvm_vcpu_ioctl+0x532/0x13ce virt/kvm/kvm_main.c:4469
+[<ffffffff80d45d34>] vfs_ioctl fs/ioctl.c:51 [inline]
+[<ffffffff80d45d34>] __do_sys_ioctl fs/ioctl.c:597 [inline]
+[<ffffffff80d45d34>] __se_sys_ioctl fs/ioctl.c:583 [inline]
+[<ffffffff80d45d34>] __riscv_sys_ioctl+0x180/0x1e4 fs/ioctl.c:583
+[<ffffffff80078faa>] syscall_handler+0x94/0x118 arch/riscv/include/asm/syscall.h:112
+[<ffffffff866fa9ee>] do_trap_ecall_u+0x43e/0x5de arch/riscv/kernel/traps.c:342
+[<ffffffff867267fa>] handle_exception+0x15e/0x16a arch/riscv/kernel/entry.S:232
+
+<<<<<<<<<<<<<<< tail report >>>>>>>>>>>>>>>
+
+[<ffffffff800da992>] kvm_vcpu_ioctl+0x532/0x13ce
+[<ffffffff80d45d34>] __riscv_sys_ioctl+0x180/0x1e4
+[<ffffffff80078faa>] syscall_handler+0x94/0x118
+[<ffffffff866fa9ee>] do_trap_ecall_u+0x43e/0x5de
+[<ffffffff867267fa>] handle_exception+0x15e/0x16a
+Kernel panic - not syncing: kernel: panic_on_warn set ...
+CPU: 0 UID: 0 PID: 10340 Comm: syz.2.1006 Tainted: G        W           7.1.0-rc1 #1 PREEMPT 
+Tainted: [W]=WARN
+Hardware name: riscv-virtio,qemu (DT)
+Call Trace:
+[<ffffffff8007c914>] dump_backtrace+0x2e/0x3c
+[<ffffffff800032ce>] show_stack+0x30/0x3c
+[<ffffffff80060fa0>] dump_stack_lvl+0x10c/0x1a2
+[<ffffffff80061052>] dump_stack+0x1c/0x24
+[<ffffffff80003afc>] vpanic+0x362/0x7b2
+[<ffffffff80003fec>] trace_suspend_resume+0x0/0x418
+[<ffffffff80155600>] check_panic_on_warn+0xc0/0xe4
+[<ffffffff80155b0c>] __warn+0x348/0x694
+[<ffffffff8665bd98>] __report_bug+0x1f4/0x322
+[<ffffffff8665c2e8>] report_bug+0xee/0x2be
+[<ffffffff8007b8e0>] handle_break+0x134/0x32a
+[<ffffffff866fa398>] do_trap_break+0x228/0x440
+[<ffffffff867267fa>] handle_exception+0x15e/0x16a
+[<ffffffff8013af8e>] kvm_riscv_vcpu_record_steal_time+0x10ce/0x15e4
+[<ffffffff80121738>] kvm_arch_vcpu_ioctl_run+0x16e8/0x3214
+[<ffffffff800da992>] kvm_vcpu_ioctl+0x532/0x13ce
+[<ffffffff80d45d34>] __riscv_sys_ioctl+0x180/0x1e4
+[<ffffffff80078faa>] syscall_handler+0x94/0x118
+[<ffffffff866fa9ee>] do_trap_ecall_u+0x43e/0x5de
+[<ffffffff867267fa>] handle_exception+0x15e/0x16a
+SMP: stopping secondary CPUs
+
+<<<<<<<<<<<<<<< tail report >>>>>>>>>>>>>>>
+

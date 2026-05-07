@@ -1,0 +1,27 @@
+QEMU emulator version 10.1.50 (v10.1.0-1975-ga8e63c0130)
+qemu-system-riscv64 ["-m" "4096" "-smp" "4" "-chardev" "socket,id=SOCKSYZ,server=on,wait=off,host=localhost,port=62513" "-mon" "chardev=SOCKSYZ,mode=control" "-display" "none" "-serial" "stdio" "-no-reboot" "-name" "VM-38" "-device" "virtio-rng-pci" "-machine" "virt,aclint=on,aia=aplic-imsic,aia-guests=3,iommu-sys=on,acpi=on" "-cpu" "max" "-device" "virtio-net-pci,netdev=net0" "-netdev" "user,id=net0,restrict=on,hostfwd=tcp:127.0.0.1:8906-:22" "-device" "virtio-blk-device,drive=hd0" "-drive" "file=/home/jiakai/test-sysroot/rootfs-2.ext2,if=none,format=raw,id=hd0" "-snapshot" "-kernel" "/home/jiakai/test-sysroot/linux/arch/riscv/boot/Image" "-append" "root=/dev/vda console=ttyS0 "]
+
+[CPU Info]
+processor           : 0, 1, 2, 3
+hart                : 1, 0, 2, 3
+isa                 : rv64imafdcvh_zicbom_zicbop_zicboz_ziccrse_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zaamo_zabha_zacas_zalrsc_zawrs_zfa_zfbfmin_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbc_zbkb_zbkc_zbkx_zbs_zknd_zkne_zknh_zkr_zkt_zksed_zksh_ztso_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfbfmin_zvfbfwma_zvfh_zvfhmin_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_smaia_smmpm_smnpm_smstateen_ssaia_sscofpmf_ssnpm_sstc_svadu_svinval_svnapot_svpbmt_svrsw60t59b_svvptc
+mmu                 : sv57
+mvendorid           : 0x0
+marchid             : 0x0
+mimpid              : 0x0
+hart isa            : rv64imafdcvh_zicbom_zicbop_zicboz_ziccrse_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zaamo_zabha_zacas_zalrsc_zawrs_zfa_zfbfmin_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbc_zbkb_zbkc_zbkx_zbs_zknd_zkne_zknh_zkr_zkt_zksed_zksh_ztso_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfbfmin_zvfbfwma_zvfh_zvfhmin_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_smaia_smmpm_smnpm_smstateen_ssaia_sscofpmf_ssnpm_sstc_svadu_svinval_svnapot_svpbmt_svrsw60t59b_svvptc
+
+--------------------------------------------------------------------------------
+
+[KVM]
+/sys/module/kvm:
+	halt_poll_ns: 500000
+	allow_unsafe_mappings: N
+	halt_poll_ns_grow_start: 10000
+	halt_poll_ns_grow: 2
+	halt_poll_ns_shrink: 2
+	enable_virt_at_load: Y
+
+
+--------------------------------------------------------------------------------
+

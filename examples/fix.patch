@@ -1,0 +1,41 @@
+From d341ed7b00701a257d4b5db5f0f79e89cfb8ffc3 Mon Sep 17 00:00:00 2001
+From: 6eanut <jiakaiPeanut@gmail.com>
+Date: Thu, 7 May 2026 06:23:20 +0000
+Subject: [PATCH] RISC-V: KVM: Don't WARN for guest-triggerable invalid
+ steal-time GPA
+
+When a guest sets a steal-time shared memory GPA via KVM_SET_ONE_REG
+that doesn't correspond to any valid memslot, the subsequent KVM_RUN
+triggers kvm_riscv_vcpu_record_steal_time(), which calls
+kvm_vcpu_gfn_to_hva() and gets back an error HVA. The code already
+handles this gracefully by resetting shmem to INVALID_GPA, but the
+WARN_ON wrapper makes it a kernel panic when panic_on_warn is set.
+
+The condition is guest-triggerable through KVM_SET_ONE_REG (which only
+validates alignment, not memslot membership), so WARN_ON is inappropriate
+here. Remove the WARN_ON wrapper to match the pattern used by other
+RISC-V KVM code (vcpu_sbi_system.c, vcpu_exit.c) and the arm64 steal-time
+analog (arch/arm64/kvm/pvtime.c).
+
+Fixes: f61ce890b1f074 ("RISC-V: KVM: Add support for SBI STA registers")
+Signed-off-by: Jiakai Xu <xujiakai2025@iscas.ac.cn>
+---
+ arch/riscv/kvm/vcpu_sbi_sta.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/riscv/kvm/vcpu_sbi_sta.c b/arch/riscv/kvm/vcpu_sbi_sta.c
+index 3b834709b429f..60e50296a0085 100644
+--- a/arch/riscv/kvm/vcpu_sbi_sta.c
++++ b/arch/riscv/kvm/vcpu_sbi_sta.c
+@@ -46,7 +46,7 @@ void kvm_riscv_vcpu_record_steal_time(struct kvm_vcpu *vcpu)
+ 	gfn = shmem >> PAGE_SHIFT;
+ 	hva = kvm_vcpu_gfn_to_hva(vcpu, gfn);
+ 
+-	if (WARN_ON(kvm_is_error_hva(hva))) {
++	if (kvm_is_error_hva(hva)) {
+ 		vcpu->arch.sta.shmem = INVALID_GPA;
+ 		return;
+ 	}
+-- 
+2.34.1
+

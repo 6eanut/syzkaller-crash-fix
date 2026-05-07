@@ -1,0 +1,998 @@
+last executing test programs:
+
+2m33.548288169s ago: executing program 0 (id=970):
+r0 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x121081, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x2c)
+ioctl$KVM_CREATE_VM(r0, 0xae01, 0x12)
+r2 = openat$kvm(0x0, &(0x7f0000000080), 0x28181, 0x0)
+r3 = ioctl$KVM_CREATE_VM(r2, 0xae01, 0x24)
+r4 = syz_kvm_setup_syzos_vm$riscv64(r3, &(0x7f0000c00000/0x400000)=nil)
+syz_kvm_add_vcpu$riscv64(r4, 0x0, 0x0, 0x0)
+ioctl$KVM_GET_VCPU_MMAP_SIZE(r2, 0xae04)
+ioctl$KVM_CREATE_DEVICE(r3, 0xc00caee0, &(0x7f0000000180)={0xb, <r5=>0xffffffffffffffff})
+ioctl$KVM_SET_DEVICE_ATTR(r5, 0x4018aee1, &(0x7f00000001c0)=@attr_riscv64=@attr_ctrl={0x0, 0x2, 0x0, 0x0})
+ioctl$KVM_IRQ_LINE(r1, 0x4008ae61, 0x0)
+ioctl$KVM_CREATE_IRQCHIP(0xffffffffffffffff, 0xae60)
+ioctl$KVM_GET_VCPU_MMAP_SIZE(r0, 0xae04)
+
+2m17.751301444s ago: executing program 4 (id=974):
+r0 = gettid()
+r1 = gettid()
+tgkill(r0, r1, 0x34)
+r2 = getpid()
+r3 = gettid()
+r4 = ioctl$KVM_CREATE_VM(0xffffffffffffffff, 0xae01, 0x21)
+ioctl$KVM_CAP_HALT_POLL(r4, 0x4068aea3, &(0x7f0000000000)={0xb6, 0x0, 0x6539})
+r5 = dup3(r4, r4, 0x80000)
+ioctl$KVM_GET_VCPU_MMAP_SIZE(r5, 0xae04)
+r6 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000080), 0x68980, 0x0)
+mmap(&(0x7f0000ffb000/0x4000)=nil, 0x4000, 0x2000000, 0x10, r6, 0x9b131000)
+r7 = gettid()
+ioctl$KVM_GET_ONE_REG(r5, 0x4010aeab, &(0x7f0000000100)=@arm64_extra={0x603000000013c03c, &(0x7f00000000c0)=0x7})
+ioctl$KVM_CREATE_IRQCHIP(r5, 0xae60)
+r8 = gettid()
+fallocate(r5, 0x0, 0x5, 0x100000044)
+ioctl$KVM_GET_DEVICE_ATTR_vm(r5, 0x4018aee2, &(0x7f0000000180)=@attr_other={0x0, 0x9, 0x0, &(0x7f0000000140)=0x3})
+gettid()
+tgkill(r3, r0, 0x3c)
+ioctl$KVM_CREATE_IRQCHIP(r5, 0xae60)
+ioctl$KVM_CHECK_EXTENSION_VM(r4, 0xae03, 0x51)
+r9 = ioctl$KVM_CREATE_VM(r6, 0xae01, 0x35)
+ioctl$KVM_SET_USER_MEMORY_REGION2(r9, 0x40a0ae49, &(0x7f00000001c0)={0x10201, 0x2, 0xc000, 0x2000, &(0x7f0000ffb000/0x2000)=nil, 0x6, r5})
+ioctl$KVM_GET_API_VERSION(r6, 0xae00, 0x0)
+tgkill(r8, r7, 0x3)
+ioctl$KVM_PPC_ALLOCATE_HTAB(r9, 0xc004aea7, &(0x7f0000000280)=0xfff)
+ioctl$KVM_SET_USER_MEMORY_REGION(0xffffffffffffffff, 0x4020ae46, &(0x7f00000002c0)={0x0, 0x7, 0x80a0000, 0x1000, &(0x7f0000ffd000/0x1000)=nil})
+ioctl$KVM_PRE_FAULT_MEMORY(r5, 0xc040aed5, &(0x7f0000000300)={0x30000, 0x18000})
+gettid()
+tgkill(r2, r0, 0x2b)
+
+2m6.470513473s ago: executing program 0 (id=976):
+r0 = openat$kvm(0x0, &(0x7f0000000080), 0x0, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x0)
+eventfd2(0x6, 0x1)
+r2 = ioctl$KVM_CREATE_VCPU(r1, 0xae41, 0x2)
+ioctl$KVM_SET_SIGNAL_MASK(r2, 0x4004ae8b, &(0x7f0000000200)={0x1000, "e3400ca77ebab809d647a7e33c78c651b275920119243864841e95bfbe4f4ea830596eb5fe9d1d5c5f5a8b9ae173fe957e4878ea8c0cf1aad022963f04613a9f09ae3b335ebfb61f9f4bee0cb31aa98cf6b7f9a6bfb170552f60424ef812cfb46074fb2ef49e8596068fab78a7b9367166fc0d5c16fb688ea8c915dc0a60db8ef6b1bfa9f28bdcf3f654049ec8ca9f962b1fcf78068465406bbd6cc5ac24b7219ebf0a6eae0db82865b9b929774f1c1a0303b39d3c4df8fcf327a102418242074e3cf53b4c9bceedf566d5fe74b5e6117503428e4629ce208f269b800493cff82e0e0a7e12280195737cd6acd9648a769f64025f52817bb8c880646294d3926f96b2934ebc3577bc709fa228904575c37fb54020521db25c5583ad8deeda3d65dc53b9f2c7bdc208b8a89e905431ba81788bfc70225bef61844174e483a8b01943b864497356ddb5201024ca9ce19c593d460eca186063333efbbe9559b34605943e6b135b9eb8eaa0bba2ae9d4cde3bf4f4a7c75778841ad8992d177519e14d6d9aa743782f9bf4dbee0389574daf84fda6a23d2e293a8b3c6878128278c27de9817e47021adb14cfb8f19b9e5d6858e27eda574f17f1447b2eddc6b26c8f32feaadd44cb4f8557544429a9d37f93c6ab8a97c3c31155e76dab0fdc13af9f78b7e4b3c2c9affec2217979de560262c5fd19551042898e8790bf7a4422acab7055ffd6289efe62bc38da4973d8f70be75b561b8317fec717f58e54a0ca046b50219e2b2a5637eae2cb35edefb7398342e1dc2a3354a54c9af8d3d5e2d64f63045ed9dcae56acb3512941d9845d398c891e5f4d5a884918dbfc38b59eee2c4880994aed8c85d0693a7ae6defb0e2005f97a263f853894033d09357a61fdebf40e9562a9a56574d4e37463340e8b74ae5f96e684345069da6c17712e08ea92edb83238da01fde548d9d62b752b2d2c05b834e2273df972700b751107eaad6d12c8ccdeaccff5d5aef7d327a78580e9def62f0c07f43f34de2d206a203409ae0d89786b338a4f9f054c3c724ad8a7b245ca97865cb9462eef6a7f8e3f25030e2300840887041dfbb1f44049e8f2933ec6ae73099c127597fa56e4d9dd8bf51aff5a235192681ee5ecbc7dca8dc856b115e054632d72532557790867b5f1828632b151eb5b3c5b553abf17ce7faf4660c6036960392f2fd1647bd28da36e58efa9233bb2ae0990ff06897a9f6145e463efc835da6b40aa382cbebe2873cdd64c85e14c34180742fa9cbce5a8c5ce92b86d6c9a92d2cb0055d55924e947b8b73b8df218fa30f88a2d1ffa7c3b3ccae987eb2afe4103f261611986d495c1cedf73319af7a0f682dcb25d10c617bfa4368ca806bc74a604487aef8691013e1c9e62374c91d74f7f24db29b91c24f47882b8320a301aa962b3892a42b5b484cc5069302e4c15ce5fd42243be227029de836b66067f5f5fd71c0f402d221e109b5f2371c458514e6762faee4f9a0d82b00a88e1aae5ba15557a74cd59688da7a077f529cdc50726f62152e779f381460cf4e54c2fcba6fc9ec5eaddca7f9213a25bf2d11b023f89d82d928e9d561b007c6564d6057a5735c6085716fb17cf3f2b494fb411666004c177951af8f3ab182a07598f67be76676cad8e95958fbb8b9b1ef6bdcb4677402978b4a7ff9afe6da5f144c4ac526555b841a2081c3232da2af731088575ecce88c2cb9b936cb390cfeee46cabc037262e16e0ef66464079bd902b9b3e68661a0b791d5d64eac510c9904dc2cd32160ba0e9fe47402b4a2cde0a6f7165430a1ba648fb63016d2ae0b2f8562265117453c8d2442db8d0295bd74b953433e42c2e55acca061454caa490853d19a1d160468e9c41270fbabb428c5e17125915194565f47fc109cbb2654f52bdc0c05421c06c2511bc660733a7491a18e6d13853ab1a9a77de1e146784a7e121a045259f52fe6f28e8727633a6f69664bef9560cbf54acf41494c6a59895dd5f30087494d358e7cf0f225fa99d9bb1390be05319b2c3c2e84ead640e6bd1fce4fa262b7fa66ffbdd2f798c3e6cc5949b67ff5e006fe5b8482b83bb9377bf8ee7f93d60e02c78c0ef8a59bcdf80661c74c5b8dfd93f6829b39cd50f0b0f0c76fd9735d03b321a604e76824d317dc7041e3fdac8630e96cd09f8c47c67151566f69a70a646fd7d08618238962ef8bf2529f11a0607f6307b3055f3d08fcd9163f49bf1a78a3076cf9c50971592e742f2bc89aa7821df6a69c5fb4333ae33c54591224274be7bf9ef1fc176bd507eb6b883ec0cd62381958e69d0ded731112ab4801e6530972ac729daa4013d2403e4ca52e6f9967306b5f95d778280f9e3b17f770ea3b46c6139c9794e7d216e450f8b062cf50f9a8bf4abce4803a4a6b59180fd69d6874fb878ada0b3cd4077b0c6c4cd00fd66b457d302897a86958dbad22a6ba0e25794c6783dcf444352fbbfc10e42f8609e64a2a30edae87e05d40a88bfacdb832f4746ecf7bf482b919aa72e0233c8ddac1064aace084e1081bbd76f0bc9cb92401d1c5038d5252bf657910c476e7c0f5c74cebf49a3f5efeb26fee7a392d5b1512c360d106a979b34494d5dbdff320457c196a9942d003a5d255b788fb489bcc184c1c868b106268e5f8c3e34b6f6654d8f65c4f552202fa19d03770ddbe8fd8029eb54dabc22a00832085dbfe9b402915fedd79130eff8cbe1b48821e4f4b759dc01a3f6206c313dc38542c891d124bdfad156b88a821a2f87bd98cd4bc78117d007b006673450364befcfaa66cea129336a52ef8bbec735c51e91e86412259cb9b3c6fceafcf1ba3c835036e865f6ef16e8726d52630ae9ea919c213f4a6df471bd89721dfd4827a370bbc1cb8c2f9de10a09d5456cac39fc6ca413fd5af45c53805f88fe81da4eed816c0a73c92a92b003d4986458e1bf6e1620f440acdcef88ed8fafd3fdb1cf6c8d1b5b694bb58b91955fc0ac40a6a74456c35a5434033f89dcf7f80ab04d6cdaed6096cf8f521fcf1a8ed16176828da375f334cf269dac4a0d6d25778ab75e995d28a0fef5ee04775a67842fb0f230d5c46c515bda5b8dc2d6bc73e2c8048ab223a745aa8e6cd839476b68f164a0df7188cad4ebd445e339f3c0767a01406bad3d761cb9589da499669619d6460b814875a350c8cbff3954fa942d938dfbeb38a9e9e4cf5ea999a26eac24736d7cea9eed03c8458c1963504fb2ecbbcf85792efa1ca24e355a077f666857bb20a1eedd35f0b82aa1147f555ab8a98813ad24eac3307213fac0a8b42782e90285176809c0abd7aa5620be592841a4dca8abdd7e302562eca14a40922cfb6a98510386d9f44dc737ed7afcd27e8c1e09d8d2404f7258f72232e114a334abff461a31084349f9296261d0703b1f5364f78d6cd91fb0bd62b0de82117b0a56111b6676de5c8100bb76b0471a3b856ad11bcbe43c7d33816b845f311d236b6ae9731c252ae62ab35ccf6750f09a01b01c6f17f3ff6cafbd81ca5121d549fde91397a9a2de6e244a5104b6d8c790ed40523c764e3e8aa5358d04ca5d5e262b8cc41c8c58dca0c1cacdd887b7869a4665cd90a4ab4070e0b6949a6a491434a7083d6ed5fe0c36c7c8686acf4d2b0f306cd08c0c57edddaddf5787cccb47e9a84944674f4872437cac94843996795c7b236de6f43f54ec5af6933ca14536a7cc959308e791966f1a5164ad5996bcfe1b9f1867e079a6f694b61854668a5c07dc53d28bb612ceacf3865551168f349403bcaa8121691f89af546cf28cf4807310b8b7bcd94cdbef3fa4fe0e8dce0bfe0ab92a0fcd35e36b78dd6a062b3bd8af9a461712c1732992418ed6a0879ebbfa1a647499c189001747c182eb21861f0b28d31192f1a5967560e48ca767fd6be3b623609e4e073c3b97c54946f3bb5021f77170022ea72402f7f7906760582034e39e6e8d21170bff4706755c4560f0cd06af563131841cc83bb4a169e04d8207f51d823eaf40ac4aace381c00873e691a54a4316978ea06381fda72386051f427ed5ddd1633b811b2c607bf22ed239e8089f96da63dfdd42ef223b205604958659b951638e61c0908bbd9f9a0861162266735b3909cf56dce74de1b969e6e0b6c086dbe538dbfc91dc659a5012bf435b17edbf2f988973df3487fec2134b4ea9b5b4946068b7ca0c15a2919f59cd6038fa74527c12530fd8b840155781280e563cb94fefe401c29ceb38b108819c42f0a519ab8fcbc9cd4a107024e4bc91c23f5e8ccb9effcbc54732c2956b2a79787639c83ec7152c64be3c523cf98d0df6d58cc98d3be76b245784627cf0987d7b8b9fcc118bb24bfd35b3a3d5ddac36faf27d231e6e2530f0cc86bc7ff28ab59780f009b42ce18eafd195fee83899d004d3d2f886ba65d61846980e027280e52b4ace42f269293fdc43e6f93902aab46d7f4dd5303b85a34fbef984bda5696a393d8f962727629a978858f4286fe73470468f37ff6791f6ad04bb3ed5ad85b0cf88ff04ed2b2dab1e783e70ead3e68b1bbf7e84d3b46fed76cdd5c8c49f0849f21b3f49bd7cf2fe26e55d7a4fea3515cb7cd713dc33f5b94aa48ed0947ce2dd30eaa90e450601b3adb6224189c797b63146ac4f9bccf9ea537d9e7d63b0d93c05d2f71649a5eadbba05ec30d122393678823064d70bfdf898dc9ba759683566bd911ba3dc4eae11fe65e55a03048e547796f01366d314b26345f7368ff763cb4123c68fb60f14bca651b11264e7f0f6994da351a703341ec94697de44dbf4e9f1fb4542fbb56189d8103d297663caa0190ee83cd01380343f23495c557e639a82742ea40761bfa26c8b739bed9df3ec722e5b12d5d7670ee5446cdab430e2cec51691d24d97f531592f0263615cb2a4f24e5edcd55167afc74bd9b96318a61f74245e155f36934c2f65f011e81aa49ed04cd490ac4bddb28fb2a3fd14584c4c3732ef324de5024c9532f16f8afd62c293f07085f37ee1fe458a1cbc919b87da1148336c7f34566cc988049d4076fc28e6ba878c76b15cb5e7d0a77dd02af09a6e72f782e0ea5f0cd1511cb0feda9143bcfa4b6b92c05071adea9e966284a0d0441db09ba3329ce2fc74b61b1a4b88250a9faf912eb5dad903d913477d8f61686dd216e119bc3098dc0698d3d7d2e9ebbe7ec4d27de22185e15d73ba190fe1462cb8dbfac8825f7e6af2c71f3901b45d8dff974c122c92b06ff247f38e78538a6d63380f3eb76517e07a4254134d00e6a1980e178cb36d0e77f23e04d5e241deefc1905046ff9043f2ad4412bc0dcd149fc1f98f50e5d9e30b29eaadb75285dddb5fe2fcb70ee6753be8a6cb6cfc8cbc92c669ef99dedcb0505170c71d0fae324b92f55eb02129ff7783fb07907827a39990cd0720ee21cc3a9f50c93c48c0ee432603440868af829a454af7670640bc164585d4b5d5a4a9b16022b12ce1b7c12e650890719474fe27d02c285ef93ad117f16d4b679d1cf05f9bf219ccf4888ef802b5f936189195deef0ae56ab7c5d9eb9d36eeec17b5c87578adf23c0c38a77cda21a0212cf31febc7b776bea86359dc1dcc42cddc35c3c3622857169dcdf580538f4d5c27e839012004acda7e6fecd810b5df1372d52f5d7859872f0737f2e2e7da09cded3d451eb51bb467a0835aedd7fd6164c634cf673c0a9a901fa84f88cd6501f11087466e7ec4d84bab3ff70c3671b8d41f1dcbbaa7c25afc4fca52d32399b7868f0f35df52b4d223cfb4a180aa6fcbaf18d1f04a503d5e2037979b"})
+mmap$KVM_VCPU(&(0x7f0000009000/0x1000)=nil, 0x0, 0x3, 0x11, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+r3 = openat$kvm(0x0, &(0x7f0000000080), 0x0, 0x0)
+r4 = ioctl$KVM_CREATE_VM(r3, 0xae01, 0x0)
+r5 = ioctl$KVM_CREATE_VCPU(r4, 0xae41, 0x0)
+ioctl$KVM_INTERRUPT(r5, 0x4004ae86, &(0x7f0000000000)=0xffffffff)
+ioctl$KVM_SET_SREGS(r5, 0x4000ae84, &(0x7f00000000c0)={{0x1000, 0x7000, 0x0, 0x2, 0x5, 0x65, 0xc, 0xb, 0xa, 0xa, 0x10}, {0xffffffff, 0x54000, 0xe, 0x9, 0xe0, 0x7, 0xff, 0x2, 0x7, 0x8, 0x0, 0x2}, {0x41000, 0xeeef0000, 0xb, 0xf, 0x6, 0x31, 0x81, 0x9, 0x8, 0x6, 0x4, 0x1}, {0x6000, 0xffff1000, 0x3, 0xa4, 0x9, 0xc, 0x2, 0x3, 0x2, 0x1, 0x3, 0x7}, {0x54000, 0x3000, 0xf, 0x0, 0x22, 0x21, 0x7, 0x9, 0x2, 0xcd, 0x3, 0x1}, {0x8080000, 0x30000, 0xa, 0x3, 0x3, 0xb2, 0xef, 0x8, 0x2, 0x6, 0x9, 0x40}, {0xccc91003, 0x9000, 0xb, 0x8, 0x0, 0x0, 0x0, 0x0, 0x3, 0x9d, 0x84, 0x81}, {0xffffffff, 0xdddb1804, 0x0, 0x6, 0x4, 0x8, 0xe5, 0x2b, 0x3, 0x10, 0x6, 0xff}, {0x0, 0x200}, {0x50000, 0x4}, 0x80000020, 0x0, 0x26000, 0x10080, 0x6, 0x4000, 0x4000, [0xfffffffffffffffc, 0x7, 0xc, 0xd193]})
+r6 = ioctl$KVM_CREATE_VCPU(r1, 0xae41, 0x0)
+ioctl$KVM_RUN(r6, 0xae80, 0x1f)
+openat$kvm(0x0, &(0x7f0000000080), 0x0, 0x0) (async)
+ioctl$KVM_CREATE_VM(r0, 0xae01, 0x0) (async)
+eventfd2(0x6, 0x1) (async)
+ioctl$KVM_CREATE_VCPU(r1, 0xae41, 0x2) (async)
+ioctl$KVM_SET_SIGNAL_MASK(r2, 0x4004ae8b, &(0x7f0000000200)={0x1000, "e3400ca77ebab809d647a7e33c78c651b275920119243864841e95bfbe4f4ea830596eb5fe9d1d5c5f5a8b9ae173fe957e4878ea8c0cf1aad022963f04613a9f09ae3b335ebfb61f9f4bee0cb31aa98cf6b7f9a6bfb170552f60424ef812cfb46074fb2ef49e8596068fab78a7b9367166fc0d5c16fb688ea8c915dc0a60db8ef6b1bfa9f28bdcf3f654049ec8ca9f962b1fcf78068465406bbd6cc5ac24b7219ebf0a6eae0db82865b9b929774f1c1a0303b39d3c4df8fcf327a102418242074e3cf53b4c9bceedf566d5fe74b5e6117503428e4629ce208f269b800493cff82e0e0a7e12280195737cd6acd9648a769f64025f52817bb8c880646294d3926f96b2934ebc3577bc709fa228904575c37fb54020521db25c5583ad8deeda3d65dc53b9f2c7bdc208b8a89e905431ba81788bfc70225bef61844174e483a8b01943b864497356ddb5201024ca9ce19c593d460eca186063333efbbe9559b34605943e6b135b9eb8eaa0bba2ae9d4cde3bf4f4a7c75778841ad8992d177519e14d6d9aa743782f9bf4dbee0389574daf84fda6a23d2e293a8b3c6878128278c27de9817e47021adb14cfb8f19b9e5d6858e27eda574f17f1447b2eddc6b26c8f32feaadd44cb4f8557544429a9d37f93c6ab8a97c3c31155e76dab0fdc13af9f78b7e4b3c2c9affec2217979de560262c5fd19551042898e8790bf7a4422acab7055ffd6289efe62bc38da4973d8f70be75b561b8317fec717f58e54a0ca046b50219e2b2a5637eae2cb35edefb7398342e1dc2a3354a54c9af8d3d5e2d64f63045ed9dcae56acb3512941d9845d398c891e5f4d5a884918dbfc38b59eee2c4880994aed8c85d0693a7ae6defb0e2005f97a263f853894033d09357a61fdebf40e9562a9a56574d4e37463340e8b74ae5f96e684345069da6c17712e08ea92edb83238da01fde548d9d62b752b2d2c05b834e2273df972700b751107eaad6d12c8ccdeaccff5d5aef7d327a78580e9def62f0c07f43f34de2d206a203409ae0d89786b338a4f9f054c3c724ad8a7b245ca97865cb9462eef6a7f8e3f25030e2300840887041dfbb1f44049e8f2933ec6ae73099c127597fa56e4d9dd8bf51aff5a235192681ee5ecbc7dca8dc856b115e054632d72532557790867b5f1828632b151eb5b3c5b553abf17ce7faf4660c6036960392f2fd1647bd28da36e58efa9233bb2ae0990ff06897a9f6145e463efc835da6b40aa382cbebe2873cdd64c85e14c34180742fa9cbce5a8c5ce92b86d6c9a92d2cb0055d55924e947b8b73b8df218fa30f88a2d1ffa7c3b3ccae987eb2afe4103f261611986d495c1cedf73319af7a0f682dcb25d10c617bfa4368ca806bc74a604487aef8691013e1c9e62374c91d74f7f24db29b91c24f47882b8320a301aa962b3892a42b5b484cc5069302e4c15ce5fd42243be227029de836b66067f5f5fd71c0f402d221e109b5f2371c458514e6762faee4f9a0d82b00a88e1aae5ba15557a74cd59688da7a077f529cdc50726f62152e779f381460cf4e54c2fcba6fc9ec5eaddca7f9213a25bf2d11b023f89d82d928e9d561b007c6564d6057a5735c6085716fb17cf3f2b494fb411666004c177951af8f3ab182a07598f67be76676cad8e95958fbb8b9b1ef6bdcb4677402978b4a7ff9afe6da5f144c4ac526555b841a2081c3232da2af731088575ecce88c2cb9b936cb390cfeee46cabc037262e16e0ef66464079bd902b9b3e68661a0b791d5d64eac510c9904dc2cd32160ba0e9fe47402b4a2cde0a6f7165430a1ba648fb63016d2ae0b2f8562265117453c8d2442db8d0295bd74b953433e42c2e55acca061454caa490853d19a1d160468e9c41270fbabb428c5e17125915194565f47fc109cbb2654f52bdc0c05421c06c2511bc660733a7491a18e6d13853ab1a9a77de1e146784a7e121a045259f52fe6f28e8727633a6f69664bef9560cbf54acf41494c6a59895dd5f30087494d358e7cf0f225fa99d9bb1390be05319b2c3c2e84ead640e6bd1fce4fa262b7fa66ffbdd2f798c3e6cc5949b67ff5e006fe5b8482b83bb9377bf8ee7f93d60e02c78c0ef8a59bcdf80661c74c5b8dfd93f6829b39cd50f0b0f0c76fd9735d03b321a604e76824d317dc7041e3fdac8630e96cd09f8c47c67151566f69a70a646fd7d08618238962ef8bf2529f11a0607f6307b3055f3d08fcd9163f49bf1a78a3076cf9c50971592e742f2bc89aa7821df6a69c5fb4333ae33c54591224274be7bf9ef1fc176bd507eb6b883ec0cd62381958e69d0ded731112ab4801e6530972ac729daa4013d2403e4ca52e6f9967306b5f95d778280f9e3b17f770ea3b46c6139c9794e7d216e450f8b062cf50f9a8bf4abce4803a4a6b59180fd69d6874fb878ada0b3cd4077b0c6c4cd00fd66b457d302897a86958dbad22a6ba0e25794c6783dcf444352fbbfc10e42f8609e64a2a30edae87e05d40a88bfacdb832f4746ecf7bf482b919aa72e0233c8ddac1064aace084e1081bbd76f0bc9cb92401d1c5038d5252bf657910c476e7c0f5c74cebf49a3f5efeb26fee7a392d5b1512c360d106a979b34494d5dbdff320457c196a9942d003a5d255b788fb489bcc184c1c868b106268e5f8c3e34b6f6654d8f65c4f552202fa19d03770ddbe8fd8029eb54dabc22a00832085dbfe9b402915fedd79130eff8cbe1b48821e4f4b759dc01a3f6206c313dc38542c891d124bdfad156b88a821a2f87bd98cd4bc78117d007b006673450364befcfaa66cea129336a52ef8bbec735c51e91e86412259cb9b3c6fceafcf1ba3c835036e865f6ef16e8726d52630ae9ea919c213f4a6df471bd89721dfd4827a370bbc1cb8c2f9de10a09d5456cac39fc6ca413fd5af45c53805f88fe81da4eed816c0a73c92a92b003d4986458e1bf6e1620f440acdcef88ed8fafd3fdb1cf6c8d1b5b694bb58b91955fc0ac40a6a74456c35a5434033f89dcf7f80ab04d6cdaed6096cf8f521fcf1a8ed16176828da375f334cf269dac4a0d6d25778ab75e995d28a0fef5ee04775a67842fb0f230d5c46c515bda5b8dc2d6bc73e2c8048ab223a745aa8e6cd839476b68f164a0df7188cad4ebd445e339f3c0767a01406bad3d761cb9589da499669619d6460b814875a350c8cbff3954fa942d938dfbeb38a9e9e4cf5ea999a26eac24736d7cea9eed03c8458c1963504fb2ecbbcf85792efa1ca24e355a077f666857bb20a1eedd35f0b82aa1147f555ab8a98813ad24eac3307213fac0a8b42782e90285176809c0abd7aa5620be592841a4dca8abdd7e302562eca14a40922cfb6a98510386d9f44dc737ed7afcd27e8c1e09d8d2404f7258f72232e114a334abff461a31084349f9296261d0703b1f5364f78d6cd91fb0bd62b0de82117b0a56111b6676de5c8100bb76b0471a3b856ad11bcbe43c7d33816b845f311d236b6ae9731c252ae62ab35ccf6750f09a01b01c6f17f3ff6cafbd81ca5121d549fde91397a9a2de6e244a5104b6d8c790ed40523c764e3e8aa5358d04ca5d5e262b8cc41c8c58dca0c1cacdd887b7869a4665cd90a4ab4070e0b6949a6a491434a7083d6ed5fe0c36c7c8686acf4d2b0f306cd08c0c57edddaddf5787cccb47e9a84944674f4872437cac94843996795c7b236de6f43f54ec5af6933ca14536a7cc959308e791966f1a5164ad5996bcfe1b9f1867e079a6f694b61854668a5c07dc53d28bb612ceacf3865551168f349403bcaa8121691f89af546cf28cf4807310b8b7bcd94cdbef3fa4fe0e8dce0bfe0ab92a0fcd35e36b78dd6a062b3bd8af9a461712c1732992418ed6a0879ebbfa1a647499c189001747c182eb21861f0b28d31192f1a5967560e48ca767fd6be3b623609e4e073c3b97c54946f3bb5021f77170022ea72402f7f7906760582034e39e6e8d21170bff4706755c4560f0cd06af563131841cc83bb4a169e04d8207f51d823eaf40ac4aace381c00873e691a54a4316978ea06381fda72386051f427ed5ddd1633b811b2c607bf22ed239e8089f96da63dfdd42ef223b205604958659b951638e61c0908bbd9f9a0861162266735b3909cf56dce74de1b969e6e0b6c086dbe538dbfc91dc659a5012bf435b17edbf2f988973df3487fec2134b4ea9b5b4946068b7ca0c15a2919f59cd6038fa74527c12530fd8b840155781280e563cb94fefe401c29ceb38b108819c42f0a519ab8fcbc9cd4a107024e4bc91c23f5e8ccb9effcbc54732c2956b2a79787639c83ec7152c64be3c523cf98d0df6d58cc98d3be76b245784627cf0987d7b8b9fcc118bb24bfd35b3a3d5ddac36faf27d231e6e2530f0cc86bc7ff28ab59780f009b42ce18eafd195fee83899d004d3d2f886ba65d61846980e027280e52b4ace42f269293fdc43e6f93902aab46d7f4dd5303b85a34fbef984bda5696a393d8f962727629a978858f4286fe73470468f37ff6791f6ad04bb3ed5ad85b0cf88ff04ed2b2dab1e783e70ead3e68b1bbf7e84d3b46fed76cdd5c8c49f0849f21b3f49bd7cf2fe26e55d7a4fea3515cb7cd713dc33f5b94aa48ed0947ce2dd30eaa90e450601b3adb6224189c797b63146ac4f9bccf9ea537d9e7d63b0d93c05d2f71649a5eadbba05ec30d122393678823064d70bfdf898dc9ba759683566bd911ba3dc4eae11fe65e55a03048e547796f01366d314b26345f7368ff763cb4123c68fb60f14bca651b11264e7f0f6994da351a703341ec94697de44dbf4e9f1fb4542fbb56189d8103d297663caa0190ee83cd01380343f23495c557e639a82742ea40761bfa26c8b739bed9df3ec722e5b12d5d7670ee5446cdab430e2cec51691d24d97f531592f0263615cb2a4f24e5edcd55167afc74bd9b96318a61f74245e155f36934c2f65f011e81aa49ed04cd490ac4bddb28fb2a3fd14584c4c3732ef324de5024c9532f16f8afd62c293f07085f37ee1fe458a1cbc919b87da1148336c7f34566cc988049d4076fc28e6ba878c76b15cb5e7d0a77dd02af09a6e72f782e0ea5f0cd1511cb0feda9143bcfa4b6b92c05071adea9e966284a0d0441db09ba3329ce2fc74b61b1a4b88250a9faf912eb5dad903d913477d8f61686dd216e119bc3098dc0698d3d7d2e9ebbe7ec4d27de22185e15d73ba190fe1462cb8dbfac8825f7e6af2c71f3901b45d8dff974c122c92b06ff247f38e78538a6d63380f3eb76517e07a4254134d00e6a1980e178cb36d0e77f23e04d5e241deefc1905046ff9043f2ad4412bc0dcd149fc1f98f50e5d9e30b29eaadb75285dddb5fe2fcb70ee6753be8a6cb6cfc8cbc92c669ef99dedcb0505170c71d0fae324b92f55eb02129ff7783fb07907827a39990cd0720ee21cc3a9f50c93c48c0ee432603440868af829a454af7670640bc164585d4b5d5a4a9b16022b12ce1b7c12e650890719474fe27d02c285ef93ad117f16d4b679d1cf05f9bf219ccf4888ef802b5f936189195deef0ae56ab7c5d9eb9d36eeec17b5c87578adf23c0c38a77cda21a0212cf31febc7b776bea86359dc1dcc42cddc35c3c3622857169dcdf580538f4d5c27e839012004acda7e6fecd810b5df1372d52f5d7859872f0737f2e2e7da09cded3d451eb51bb467a0835aedd7fd6164c634cf673c0a9a901fa84f88cd6501f11087466e7ec4d84bab3ff70c3671b8d41f1dcbbaa7c25afc4fca52d32399b7868f0f35df52b4d223cfb4a180aa6fcbaf18d1f04a503d5e2037979b"}) (async)
+mmap$KVM_VCPU(&(0x7f0000009000/0x1000)=nil, 0x0, 0x3, 0x11, 0xffffffffffffffff, 0x0) (async)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x7, 0x32, 0xffffffffffffffff, 0x0) (async)
+openat$kvm(0x0, &(0x7f0000000080), 0x0, 0x0) (async)
+ioctl$KVM_CREATE_VM(r3, 0xae01, 0x0) (async)
+ioctl$KVM_CREATE_VCPU(r4, 0xae41, 0x0) (async)
+ioctl$KVM_INTERRUPT(r5, 0x4004ae86, &(0x7f0000000000)=0xffffffff) (async)
+ioctl$KVM_SET_SREGS(r5, 0x4000ae84, &(0x7f00000000c0)={{0x1000, 0x7000, 0x0, 0x2, 0x5, 0x65, 0xc, 0xb, 0xa, 0xa, 0x10}, {0xffffffff, 0x54000, 0xe, 0x9, 0xe0, 0x7, 0xff, 0x2, 0x7, 0x8, 0x0, 0x2}, {0x41000, 0xeeef0000, 0xb, 0xf, 0x6, 0x31, 0x81, 0x9, 0x8, 0x6, 0x4, 0x1}, {0x6000, 0xffff1000, 0x3, 0xa4, 0x9, 0xc, 0x2, 0x3, 0x2, 0x1, 0x3, 0x7}, {0x54000, 0x3000, 0xf, 0x0, 0x22, 0x21, 0x7, 0x9, 0x2, 0xcd, 0x3, 0x1}, {0x8080000, 0x30000, 0xa, 0x3, 0x3, 0xb2, 0xef, 0x8, 0x2, 0x6, 0x9, 0x40}, {0xccc91003, 0x9000, 0xb, 0x8, 0x0, 0x0, 0x0, 0x0, 0x3, 0x9d, 0x84, 0x81}, {0xffffffff, 0xdddb1804, 0x0, 0x6, 0x4, 0x8, 0xe5, 0x2b, 0x3, 0x10, 0x6, 0xff}, {0x0, 0x200}, {0x50000, 0x4}, 0x80000020, 0x0, 0x26000, 0x10080, 0x6, 0x4000, 0x4000, [0xfffffffffffffffc, 0x7, 0xc, 0xd193]}) (async)
+ioctl$KVM_CREATE_VCPU(r1, 0xae41, 0x0) (async)
+ioctl$KVM_RUN(r6, 0xae80, 0x1f) (async)
+
+2m5.979290544s ago: executing program 3 (id=977):
+r0 = openat$kvm(0x0, &(0x7f0000000080), 0x28181, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x0) (async, rerun: 64)
+r2 = syz_kvm_add_vcpu$riscv64(0x0, &(0x7f0000000580)={0x0, &(0x7f00000001c0)=[@sbi_ecall={0x8c, 0x50, @v01={[0x6, 0x0, 0xfa, 0x9, 0x5, 0x1, 0x7]}}, @wrs={0x82, 0x0, {0x1}}, @uexit={0x0, 0x18, 0x4}, @csrop={0x64, 0x30, {@any=0x963, 0xa, 0x2, 0x11}}, @wfi={0x78, 0xffffff9d}, @uexit={0x0, 0x18, 0x7f}, @code={0xa, 0x3c, {"577000c02f1000802f2000e25720002c574000302770000007600004071000005740006073000000"}}, @uexit={0x0, 0x18, 0x2}, @uexit={0x0, 0x0, 0x2}, @uexit={0x0, 0x18, 0x9}, @wfi, @wrs={0x82, 0x18, {0x1}}, @memop={0x6e, 0x38, {0x4, 0x2f7, 0x7}}, @wfi={0x78, 0x10}, @sbi_ecall={0x8c, 0x50, @hsm={[0x8, 0x8, 0x0, 0x8, 0xb7d5, 0x23], 0x3}}, @csrop={0x64, 0x30, {@valid=0x114, 0x1f, 0x4, 0x10}}, @code={0xa, 0x3c, {"531000225740004c530080440760006007000044573000a05720007e571006485730002c3300005e"}}, @sbi_ecall={0x8c, 0x50, @vendor={[0x1, 0x7, 0x6, 0xb9, 0xfffffffffffffff8, 0xe], 0x9df088d}}, @uexit={0x0, 0x18}, @uexit={0x0, 0x18}, @wrs={0x82, 0x18, {0x1}}, @wfi={0x78, 0x10}, @code={0xa, 0x1f, {"2f1000c2530030c2570000a4530000005750005c075000cc571000ac670000002f10000257000024"}}], 0x3ac}, &(0x7f00000005c0)=[@featur2={0x1, 0x1}], 0x1) (rerun: 64)
+syz_kvm_setup_cpu$riscv64(r1, r2, &(0x7f000034a000/0x18000)=nil, &(0x7f0000000640)=[{0x0, &(0x7f0000000600)="5750007c571000fc571006484f000004531000e4571000c8571000d0571000b4570000c4270080e2", 0x28}], 0x1, 0x0, &(0x7f0000000680)=[@featur1={0x1, 0x9}], 0x1) (async)
+syz_kvm_setup_syzos_vm$riscv64(r1, &(0x7f0000c00000/0x400000)=nil) (async, rerun: 32)
+ioctl$KVM_CREATE_DEVICE(r1, 0xc00caee0, &(0x7f0000000180)={0xb}) (async, rerun: 32)
+mmap(&(0x7f0000222000/0x1000)=nil, 0x1000, 0x1, 0x12, r1, 0x6c14d000) (async)
+mmap(&(0x7f0000000000/0x400000)=nil, 0x400000, 0x2000000, 0x831, 0xffffffffffffffff, 0x23a24000) (async)
+mmap(&(0x7f0000002000/0x3000)=nil, 0x3000, 0x3000000, 0x32, 0xffffffffffffffff, 0x0)
+munmap(&(0x7f0000008000/0x2000)=nil, 0x2000) (async)
+r3 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x2b)
+ioctl$KVM_GET_DIRTY_LOG(r3, 0x4010ae42, &(0x7f0000000040)={0x1, 0x0, &(0x7f0000f70000/0x4000)=nil}) (async)
+mmap(&(0x7f0000043000/0x4000)=nil, 0x4000, 0x1000005, 0x32, 0xffffffffffffffff, 0x0) (async)
+r4 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x100, 0x0)
+ioctl$KVM_CHECK_EXTENSION(r4, 0x5421, 0x1b7000)
+munmap(&(0x7f0000245000/0x2000)=nil, 0x2000) (async)
+mmap(&(0x7f000020c000/0x4000)=nil, 0x4000, 0x2, 0x831, 0xffffffffffffffff, 0x23a24000)
+
+2m4.214875739s ago: executing program 2 (id=978):
+r0 = eventfd2(0x8, 0x800)
+r1 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000800), 0x240, 0x0) (async, rerun: 64)
+r2 = openat$kvm(0xffffffffffffff9c, &(0x7f00000010c0), 0x40000, 0x0) (rerun: 64)
+r3 = dup(r2)
+ioctl$KVM_CHECK_EXTENSION(r3, 0xae03, 0x7)
+eventfd2(0x6, 0x80000)
+write$eventfd(r0, 0x0, 0xfffffffffffffdfe)
+r4 = ioctl$KVM_CREATE_VM(r2, 0xae01, 0x0) (async)
+syz_kvm_add_vcpu$riscv64(0x0, 0x0, 0x0, 0x0) (async, rerun: 32)
+openat$kvm(0x0, 0x0, 0x0, 0x0) (rerun: 32)
+r5 = ioctl$KVM_CREATE_VCPU(r4, 0xae41, 0x0) (async)
+r6 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000800), 0x240, 0x0)
+r7 = ioctl$KVM_CREATE_VM(r6, 0xae01, 0x3c)
+r8 = ioctl$KVM_CREATE_VCPU(r7, 0xae41, 0x0)
+ioctl$KVM_SET_ONE_REG(r8, 0x4010aeac, &(0x7f0000000040)=@riscv64_v={0x8030000009000023, 0x0}) (async)
+ioctl$KVM_SET_ONE_REG(r8, 0x4010aeac, &(0x7f0000000000)=@riscv64_sbi_fwft={0x803000000a010000, &(0x7f0000000080)=0x6}) (async, rerun: 32)
+r9 = dup3(r5, r5, 0x0) (rerun: 32)
+dup3(r1, r9, 0x80000)
+
+2m3.020954615s ago: executing program 1 (id=979):
+r0 = openat$kvm(0x0, &(0x7f0000000080), 0x28181, 0x0)
+munmap(&(0x7f00005ad000/0x800000)=nil, 0x800000)
+munmap(&(0x7f0000c00000/0x400000)=nil, 0x400000)
+r1 = openat$kvm(0xffffffffffffff9c, &(0x7f00000010c0), 0x40000, 0x0)
+r2 = ioctl$KVM_GET_VCPU_MMAP_SIZE(r1, 0xae04)
+mmap$KVM_VCPU(&(0x7f0000ff9000/0x4000)=nil, r2, 0x3000000, 0x20132, 0xffffffffffffffff, 0x0)
+r3 = openat$kvm(0x0, &(0x7f0000000040), 0x0, 0x0)
+r4 = ioctl$KVM_CREATE_VM(r3, 0xae01, 0x2000000022)
+syz_kvm_setup_syzos_vm$riscv64(r4, &(0x7f0000c00000/0x400000)=nil)
+ioctl$KVM_CAP_HALT_POLL(r4, 0x4068aea3, &(0x7f0000000080)={0xb6, 0x0, 0x7})
+syz_kvm_setup_syzos_vm$riscv64(0xffffffffffffffff, &(0x7f0000c00000/0x400000)=nil)
+syz_kvm_setup_syzos_vm$riscv64(0xffffffffffffffff, &(0x7f0000c00000/0x400000)=nil)
+r5 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x20)
+ioctl$KVM_REGISTER_COALESCED_MMIO(r5, 0x4010ae67, &(0x7f0000000000)={0x4})
+syz_kvm_setup_syzos_vm$riscv64(r5, &(0x7f0000bbc000/0x400000)=nil)
+close(r5)
+ioctl$KVM_UNREGISTER_COALESCED_MMIO(r5, 0x4010ae68, &(0x7f0000000000)={0xa000, 0x18000, 0x1})
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000e40), 0xc100, 0x0)
+
+1m52.269691493s ago: executing program 4 (id=981):
+r0 = syz_kvm_setup_syzos_vm$riscv64(0xffffffffffffffff, &(0x7f0000bfd000/0x400000)=nil)
+r1 = syz_kvm_add_vcpu$riscv64(r0, &(0x7f00000001c0)={0x0, &(0x7f0000000340)=[@memop={0x6e, 0x38, {0x1, 0x100, 0x6, 0x4}}, @wrs={0x82, 0x18, {0x1}}, @wfi={0x78, 0x10}, @sbi_ecall={0x8c, 0x50, @sta={[0x100, 0x5, 0x100000000000008, 0x4, 0x485933f9, 0x3]}}, @memop={0x6e, 0x38, {0xf, 0xcab, 0x4, 0x1, 0x1}}, @wfi={0x78, 0x10}, @code={0xa, 0x3c, {"576000f4076000a1270000c42f200044572000a453100020570000403360000a077000e8076000ec"}}, @memop={0x6e, 0x38, {0x3, 0xb7f, 0x8, 0x4, 0x1}}, @memop={0x6e, 0x38, {0x0, 0x23c, 0x1, 0xd, 0x1}}, @wrs={0x82, 0x18}], 0x1bc}, &(0x7f0000000200)=[@featur1={0x1, 0x9}], 0x1)
+mmap(&(0x7f0000c4c000/0x1000)=nil, 0x1000, 0x15, 0x10, r1, 0x41229000)
+openat$kvm(0x0, &(0x7f0000000040), 0x0, 0x0)
+r2 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x121081, 0x0)
+r3 = ioctl$KVM_CREATE_VM(r2, 0xae01, 0x2c)
+r4 = ioctl$KVM_CREATE_VM(r2, 0xae01, 0x3c)
+ioctl$KVM_CREATE_VCPU(r3, 0xae41, 0x2)
+r5 = dup(r4)
+ioctl$KVM_CREATE_IRQCHIP(r5, 0xae60)
+ioctl$KVM_CREATE_IRQCHIP(r5, 0xae60)
+ioctl$KVM_IRQ_LINE(r3, 0x4008ae61, &(0x7f0000000040)={0x3, 0x5})
+ioctl$KVM_SIGNAL_MSI(r5, 0x4020aea5, &(0x7f0000000080)={0xffffffff, 0x26000, 0x4, 0x0, 0xfffffffc})
+ioctl$KVM_PPC_ALLOCATE_HTAB(r4, 0xc004aea7, &(0x7f00000000c0))
+ioctl$KVM_HAS_DEVICE_ATTR_vm(r3, 0x4018aee3, &(0x7f0000000140)=@attr_other={0x0, 0x85, 0xf19b, &(0x7f0000000100)=0x4})
+ioctl$KVM_CREATE_VCPU(r4, 0xae41, 0x1)
+r6 = ioctl$KVM_CREATE_VCPU(r5, 0xae41, 0x2)
+ioctl$KVM_RESET_DIRTY_RINGS(r5, 0xaec7)
+ioctl$KVM_CREATE_IRQCHIP(r5, 0xae60)
+ioctl$KVM_CHECK_EXTENSION_VM(r3, 0xae03, 0x2e29)
+ioctl$KVM_CREATE_DEVICE(r4, 0xc00caee0, &(0x7f0000000180)={0x4, <r7=>0xffffffffffffffff, 0x1})
+r8 = ioctl$KVM_GET_STATS_FD_cpu(r6, 0xaece)
+ioctl$KVM_CHECK_EXTENSION_VM(r8, 0xae03, 0x1)
+ioctl$KVM_CREATE_GUEST_MEMFD(r3, 0xc040aed4, &(0x7f00000001c0)={0x0, 0xda2})
+ioctl$KVM_HAS_DEVICE_ATTR(r7, 0x4018aee3, &(0x7f0000000240)=@attr_arm64={0x0, 0x0, 0x0, &(0x7f0000000200)=0x5})
+ioctl$KVM_REGISTER_COALESCED_MMIO(r4, 0x4010ae67, &(0x7f0000000280)={0xd000, 0x102000, 0x1})
+ioctl$KVM_IRQ_LINE(r2, 0x4008ae61, &(0x7f00000002c0)={0x5, 0x90})
+ioctl$KVM_CREATE_GUEST_MEMFD(r5, 0xc040aed4, &(0x7f0000000300)={0x100000001, 0x9})
+fallocate(r4, 0x13, 0x7fffffff, 0x8)
+ioctl$KVM_GET_VCPU_MMAP_SIZE(r2, 0xae04)
+
+1m45.960553049s ago: executing program 3 (id=982):
+gettid()
+r0 = gettid()
+r1 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x80, 0x0)
+r2 = ioctl$KVM_CREATE_VM(r1, 0xae01, 0x31)
+ioctl$KVM_CLEAR_DIRTY_LOG(r2, 0xc018aec0, 0x0)
+ioctl$KVM_ASSIGN_SET_MSIX_NR(0xffffffffffffffff, 0x4008ae73, 0x0)
+ioctl$KVM_CREATE_DEVICE(0xffffffffffffffff, 0xc00caee0, 0x0)
+ioctl$KVM_SET_SREGS(0xffffffffffffffff, 0x4000ae84, 0x0)
+ioctl$KVM_REGISTER_COALESCED_MMIO(0xffffffffffffffff, 0x4010ae67, 0x0)
+mmap(&(0x7f0000ffa000/0x3000)=nil, 0x3000, 0x1000001, 0xc031, 0xffffffffffffffff, 0xfb80b000)
+mmap(&(0x7f00003fe000/0xc00000)=nil, 0xc00000, 0x3, 0x20010, 0xffffffffffffffff, 0x631f3000)
+syz_kvm_setup_syzos_vm$riscv64(r2, &(0x7f0000c00000/0x400000)=nil)
+r3 = getpid()
+tgkill(r3, r0, 0x21)
+getpid()
+r4 = ioctl$KVM_GET_VCPU_MMAP_SIZE(0xffffffffffffffff, 0xae04)
+r5 = ioctl$KVM_CREATE_VCPU(0xffffffffffffffff, 0xae41, 0x2)
+mmap$KVM_VCPU(&(0x7f0000ff5000/0xa000)=nil, r4, 0x1, 0x10, r5, 0x0)
+close(r5)
+r6 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x80, 0x0)
+ioctl$KVM_CHECK_EXTENSION(r6, 0xae03, 0x3ff)
+ioctl$KVM_CREATE_DEVICE(0xffffffffffffffff, 0xc00caee0, &(0x7f0000000040)={0x1, <r7=>0xffffffffffffffff, 0x1})
+ioctl$KVM_GET_DEVICE_ATTR(r7, 0x4018aee2, &(0x7f00000000c0)=@attr_arm64={0x0, 0x0, 0x0, &(0x7f0000000080)=0x7})
+ioctl$KVM_GET_VCPU_MMAP_SIZE(r6, 0xae04)
+ioctl$KVM_GET_DEVICE_ATTR(r7, 0x4018aee2, &(0x7f0000000140)=@attr_other={0x0, 0x6, 0xffffffffffff0000, &(0x7f0000000100)=0x3})
+mmap(&(0x7f0000ff3000/0x4000)=nil, 0x4000, 0x2000000, 0x110, r7, 0xac677000)
+ioctl$KVM_GET_DEVICE_ATTR(r7, 0x4018aee2, &(0x7f00000001c0)=@attr_riscv64=@attr_addr={0x0, 0x1, @imsic=0x3, &(0x7f0000000180)=0xabd})
+mmap$KVM_VCPU(&(0x7f0000ff4000/0x3000)=nil, r4, 0x8, 0x12, r5, 0x0)
+fallocate(r6, 0x25, 0x100000000, 0x4)
+ioctl$KVM_RUN(0xffffffffffffffff, 0xae80, 0x0)
+
+1m44.586764119s ago: executing program 2 (id=983):
+fallocate(0xffffffffffffffff, 0x14, 0x7f, 0x1)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x32, 0xffffffffffffffff, 0x0)
+r0 = gettid()
+exit(0x9)
+tgkill(r0, r0, 0x2a)
+syz_kvm_setup_syzos_vm$riscv64(0xffffffffffffffff, &(0x7f0000c00000/0x400000)=nil)
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000180), 0x1, 0x0)
+munmap(&(0x7f00005ad000/0x800000)=nil, 0x800000)
+mmap(&(0x7f0000b48000/0x3000)=nil, 0x3000, 0xe, 0x13, 0xffffffffffffffff, 0xf2314000)
+fallocate(0xffffffffffffffff, 0x14, 0x7f, 0x1) (async)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x32, 0xffffffffffffffff, 0x0) (async)
+gettid() (async)
+exit(0x9) (async)
+tgkill(r0, r0, 0x2a) (async)
+syz_kvm_setup_syzos_vm$riscv64(0xffffffffffffffff, &(0x7f0000c00000/0x400000)=nil) (async)
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000180), 0x1, 0x0) (async)
+munmap(&(0x7f00005ad000/0x800000)=nil, 0x800000) (async)
+mmap(&(0x7f0000b48000/0x3000)=nil, 0x3000, 0xe, 0x13, 0xffffffffffffffff, 0xf2314000) (async)
+
+1m41.781338586s ago: executing program 5 (id=984):
+fallocate(0xffffffffffffffff, 0x0, 0xd, 0x79)
+r0 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000140), 0x101d02, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x2000020)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x32, 0xffffffffffffffff, 0x0)
+r2 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000800), 0x240, 0x0)
+r3 = ioctl$KVM_CREATE_VM(r2, 0xae01, 0x3c)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0xc, 0x32, r2, 0x80000000)
+r4 = ioctl$KVM_CREATE_VCPU(r3, 0xae41, 0x0)
+mmap(&(0x7f0000006000/0x4000)=nil, 0x4000, 0x1000000, 0x11, r4, 0xca23b000)
+ioctl$KVM_SET_SIGNAL_MASK(r4, 0x4004ae8b, 0x0)
+r5 = openat$kvm(0xffffffffffffff9c, &(0x7f00000010c0), 0x40000, 0x0)
+r6 = dup(r5)
+ioctl$KVM_CHECK_EXTENSION(r6, 0xae03, 0x7)
+syz_kvm_setup_syzos_vm$riscv64(r1, &(0x7f0000003000/0x400000)=nil)
+mmap(&(0x7f0000009000/0x3000)=nil, 0x3000, 0x1000004, 0x4008032, 0xffffffffffffffff, 0x83ce4000)
+
+1m37.238802414s ago: executing program 0 (id=985):
+r0 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x121081, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x2c)
+mmap(&(0x7f0000002000/0x3000)=nil, 0x3000, 0x3000000, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000e39000/0x1000)=nil, 0x1000, 0xe, 0x8a032, 0xffffffffffffffff, 0x656cc000)
+munmap(&(0x7f0000008000/0x2000)=nil, 0x2000)
+munmap(&(0x7f0000058000/0x400000)=nil, 0x400000)
+munmap(&(0x7f0000d1e000/0x3000)=nil, 0x3000)
+ioctl$KVM_RUN(0xffffffffffffffff, 0xae80, 0x0)
+ioctl$KVM_SET_USER_MEMORY_REGION(0xffffffffffffffff, 0x4020ae46, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x44032, 0xffffffffffffffff, 0x0)
+r2 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x2d)
+ioctl$KVM_CREATE_VCPU(r1, 0xae41, 0x2)
+r3 = dup(r2)
+ioctl$KVM_CREATE_IRQCHIP(r3, 0xae60)
+ioctl$KVM_CREATE_IRQCHIP(r3, 0xae60)
+ioctl$KVM_IRQ_LINE(r1, 0x4008ae61, &(0x7f0000000040)={0x3, 0x5})
+ioctl$KVM_SIGNAL_MSI(0xffffffffffffffff, 0x4020aea5, &(0x7f0000000200)={0xffffffff, 0x26000, 0x4, 0x0, 0xfffffffc})
+ioctl$KVM_PPC_ALLOCATE_HTAB(r2, 0xc004aea7, &(0x7f00000000c0))
+ioctl$KVM_HAS_DEVICE_ATTR_vm(r1, 0x4018aee3, &(0x7f0000000140)=@attr_other={0x0, 0x85, 0xf19b, &(0x7f0000000100)=0x4})
+ioctl$KVM_CREATE_VCPU(r2, 0xae41, 0x1)
+r4 = ioctl$KVM_CREATE_VCPU(r3, 0xae41, 0x2)
+ioctl$KVM_RESET_DIRTY_RINGS(r3, 0xaec7)
+ioctl$KVM_CREATE_IRQCHIP(r3, 0xae60)
+ioctl$KVM_CHECK_EXTENSION_VM(r1, 0xae03, 0x2e29)
+ioctl$KVM_CREATE_DEVICE(r2, 0xc00caee0, &(0x7f0000000180)={0x4})
+r5 = ioctl$KVM_GET_STATS_FD_cpu(r4, 0xaece)
+ioctl$KVM_CHECK_EXTENSION_VM(r5, 0xae03, 0x1)
+ioctl$KVM_CREATE_GUEST_MEMFD(0xffffffffffffffff, 0xc040aed4, &(0x7f00000001c0)={0x4, 0x5})
+ioctl$KVM_REGISTER_COALESCED_MMIO(r2, 0x4010ae67, &(0x7f0000000280)={0xd000, 0x102000, 0x1})
+ioctl$KVM_IRQ_LINE(r0, 0x4008ae61, &(0x7f00000002c0)={0x5, 0x90})
+
+1m36.7816148s ago: executing program 1 (id=986):
+r0 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000180), 0x0, 0x0)
+r1 = ioctl$KVM_GET_VCPU_MMAP_SIZE(r0, 0xae04)
+mmap$KVM_VCPU(&(0x7f0000ff9000/0x2000)=nil, r1, 0x0, 0x810, r0, 0x0)
+r2 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x102, 0x0)
+r3 = dup(r2)
+ioctl$KVM_IOEVENTFD(r3, 0x4040ae79, &(0x7f0000000040)={0x5, 0xc000, 0x1, r3, 0x4})
+syz_kvm_setup_syzos_vm$riscv64(r3, &(0x7f0000000000/0x400000)=nil)
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x9e10c3, 0x0)
+r4 = eventfd2(0x8, 0x80000)
+write$eventfd(r4, &(0x7f00000005c0)=0x1, 0x8)
+ioctl$KVM_GET_VCPU_MMAP_SIZE(r2, 0xae04)
+mmap(&(0x7f0000008000/0x1000)=nil, 0x1000, 0x2, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+r5 = dup3(0xffffffffffffffff, 0xffffffffffffffff, 0x80000)
+gettid()
+mmap(&(0x7f0000ff9000/0x4000)=nil, 0x4000, 0x1000001, 0x10010, r5, 0x9426e000)
+
+1m26.499969172s ago: executing program 2 (id=987):
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x200000a, 0x44033, 0xffffffffffffffff, 0x2000000)
+ioctl$KVM_HAS_DEVICE_ATTR_vm(0xffffffffffffffff, 0x4018aee3, &(0x7f0000000080)=@attr_other={0x0, 0x4, 0x9, 0x0})
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x44032, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x8000)=nil, 0x8000, 0x300000a, 0x40032, 0xffffffffffffffff, 0x0)
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000540), 0xd3d9e7ad27d9812b, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x2000000, 0x40031, 0xffffffffffffffff, 0x200000)
+r0 = eventfd2(0x101, 0x1)
+r1 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000200), 0x20000, 0x0)
+ioctl$KVM_CREATE_VM(r1, 0xae01, 0x33)
+r2 = ioctl$KVM_CREATE_VM(r1, 0xae01, 0x2)
+ioctl$KVM_GET_DIRTY_LOG(r2, 0x4010ae42, 0x0)
+ioctl$KVM_IRQFD(r2, 0x4020ae76, &(0x7f0000000300)={r0, 0x81, 0x0, r0})
+ioctl$KVM_IOEVENTFD(r2, 0x4040ae79, &(0x7f0000000340)={0x0, 0xffff1000, 0x1, r0})
+ioctl$KVM_CREATE_VCPU(r2, 0xae41, 0x4)
+ioctl$KVM_CREATE_VM(0xffffffffffffffff, 0xae01, 0x15)
+close(r2)
+r3 = ioctl$KVM_CREATE_VM(r1, 0xae01, 0x37)
+ioctl$KVM_SIGNAL_MSI(r3, 0x4020aea5, &(0x7f0000000000)={0xa000, 0x70000, 0x8000, 0x0, 0xffffffff})
+ioctl$KVM_INTERRUPT(0xffffffffffffffff, 0x4004ae86, &(0x7f00000004c0)=0xe5d0)
+r4 = ioctl$KVM_GET_VCPU_MMAP_SIZE(0xffffffffffffffff, 0xae04)
+r5 = ioctl$KVM_GET_STATS_FD_cpu(0xffffffffffffffff, 0xaece)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x3f, 0xffffffffffffffff, 0x0)
+mmap$KVM_VCPU(&(0x7f0000000000/0x4000)=nil, r4, 0x4, 0x40010, r5, 0x0)
+syz_kvm_add_vcpu$riscv64(0x0, 0x0, &(0x7f0000000900)=[@featur1={0x1, 0xfffffffd}], 0x1)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x44032, 0xffffffffffffffff, 0x0)
+
+1m22.966610265s ago: executing program 4 (id=988):
+r0 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000800), 0x240, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x3c)
+munmap(&(0x7f00005ad000/0x800000)=nil, 0x800000)
+r2 = eventfd2(0x8, 0x80801)
+r3 = openat$kvm(0x0, &(0x7f0000000080), 0x0, 0x0)
+r4 = ioctl$KVM_CREATE_VM(r3, 0xae01, 0x0)
+ioctl$KVM_IOEVENTFD(r4, 0x4040ae79, &(0x7f0000000000)={0x4, 0x60000, 0x0, r2, 0x4})
+r5 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000800), 0x240, 0x0)
+fallocate(r5, 0x20, 0x800000000000000c, 0x7)
+mmap(&(0x7f0000ffb000/0x3000)=nil, 0x3000, 0x4, 0x8010, r2, 0x5d7d000)
+mmap$KVM_VCPU(&(0x7f0000ff9000/0x4000)=nil, 0x0, 0x3000000, 0x20132, 0xffffffffffffffff, 0x0)
+r6 = ioctl$KVM_CREATE_VCPU(r1, 0xae41, 0x0)
+ioctl$KVM_SET_ONE_REG(r6, 0x4010aeac, &(0x7f0000000080)=@riscv64_sbi_fwft={0x803000000a010005, 0x0})
+r7 = syz_kvm_add_vcpu$riscv64(0x0, &(0x7f0000000600)={0x0, &(0x7f00000000c0)=[@wrs={0x82, 0x18, {0x1}}, @wfi={0x78, 0x10}, @csrop={0x64, 0x30, {@any=0x241, 0x16, 0x6, 0xe}}, @wfi={0x78, 0x10}, @csrop={0x64, 0x30, {@any=0xf77, 0x1e, 0x2, 0x1f}}, @uexit={0x0, 0x18, 0x9}, @code={0xa, 0x3c, {"2f1000c0573000d457100a48572000147340006c5300000a2770000c572000760770004c37000000"}}, @wrs={0x82, 0x18, {0x1}}, @wfi={0x78, 0x10}, @uexit={0x0, 0x18, 0xd}, @csrop={0x64, 0x30, {@valid=0x144, 0x1e, 0x1, 0xc}}, @csrop={0x64, 0x30, {@any=0x90a, 0xa, 0x7, 0x1a}}, @wrs={0x82, 0x18}, @sbi_ecall={0x8c, 0x50, @fwft={[0x3, 0x80000000, 0x6, 0x9, 0x4, 0x3], 0x1}}, @memop={0x6e, 0x38, {0x0, 0xa58, 0xffffffffffffffff, 0x9}}, @memop={0x6e, 0x38, {0x1, 0x874, 0x2, 0x9, 0x1}}, @code={0xa, 0x3c, {"0f10000027400000572000805740005053000012270080622f3000002f000084772000a627500044"}}, @csrop={0x64, 0x30, {@valid=0x180, 0xc, 0x7, 0x3}}, @uexit={0x0, 0x18, 0x10000}, @csrop={0x64, 0x30, {@any=0x4b7, 0xf, 0x6, 0x19}}, @sbi_ecall={0x8c, 0x50, @wildcard={[0x8, 0x0, 0x2, 0x90000000000, 0x1, 0x3, 0x2, 0x7]}}, @csrop={0x64, 0x30, {@any=0x38c, 0x1b, 0x0, 0x19}}, @code={0xa, 0x3c, {"33100028575000c0574000ac530000b2530010f627700064573000a45760008057500080574000b0"}}, @memop={0x6e, 0x38, {0xa, 0x4ad, 0xf300, 0x0, 0x1}}, @uexit={0x0, 0x18, 0x1}, @uexit={0x0, 0x18, 0x3}, @uexit={0x0, 0x18, 0x8}, @memop={0x6e, 0x38, {0x1, 0xa7e, 0xc, 0x0, 0x1}}, @csrop={0x64, 0x30, {@any=0xa57, 0x1f, 0x3, 0x19}}, @wrs={0x82, 0x18}, @sbi_ecall={0x8c, 0x50, @ipi={[0x1, 0x400, 0x6, 0x5e5, 0x6, 0x4]}}], 0x524}, &(0x7f0000000640)=[@featur1={0x1, 0x8020}], 0x1)
+mmap(&(0x7f00005b2000/0x2000)=nil, 0x2000, 0x2000004, 0x810, r7, 0x6)
+
+1m17.970210637s ago: executing program 3 (id=989):
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x7, 0x31, 0xffffffffffffffff, 0x4000)
+r0 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x9e10c3, 0x0)
+mmap(&(0x7f0000ffe000/0x1000)=nil, 0x1000, 0x2000009, 0x4008032, 0xffffffffffffffff, 0x0)
+syz_kvm_setup_syzos_vm$riscv64(0xffffffffffffffff, &(0x7f0000000000/0x400000)=nil)
+r1 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x102, 0x0)
+dup(r1)
+ioctl$KVM_CHECK_EXTENSION(r1, 0x5452, 0xffffffdffffffffd)
+r2 = ioctl$KVM_CREATE_VCPU(0xffffffffffffffff, 0xae41, 0x1)
+ioctl$KVM_SET_REGS(r2, 0x4000ae82, 0x0)
+fallocate(0xffffffffffffffff, 0x0, 0xd, 0x79)
+r3 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000140), 0x101d02, 0x0)
+r4 = ioctl$KVM_CREATE_VM(r3, 0xae01, 0x2000020)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x32, 0xffffffffffffffff, 0x0)
+r5 = eventfd2(0x8, 0x800)
+write$eventfd(r5, &(0x7f0000000080)=0xfffffffffffffffe, 0x8)
+r6 = openat$kvm(0xffffffffffffff9c, &(0x7f00000010c0), 0x40000, 0x0)
+dup(r6)
+r7 = openat$kvm(0x0, &(0x7f0000000080), 0x28181, 0x0)
+r8 = ioctl$KVM_CREATE_VM(r7, 0xae01, 0x24)
+syz_kvm_setup_syzos_vm$riscv64(r8, &(0x7f0000c00000/0x400000)=nil)
+ioctl$KVM_CREATE_DEVICE(r8, 0xc00caee0, &(0x7f0000000180)={0xb, <r9=>0xffffffffffffffff})
+ioctl$KVM_SET_DEVICE_ATTR(r9, 0x4018aee1, &(0x7f00000001c0)=@attr_riscv64=@attr_ctrl={0x0, 0x2, 0x0, 0x0})
+ioctl$KVM_CREATE_VCPU(r8, 0xae41, 0x2)
+ioctl$KVM_CHECK_EXTENSION(0xffffffffffffffff, 0xae03, 0x7)
+syz_kvm_setup_syzos_vm$riscv64(r4, &(0x7f0000003000/0x400000)=nil)
+mmap(&(0x7f0000009000/0x3000)=nil, 0x3000, 0x1000004, 0x4008032, r5, 0x83ce4000)
+ioctl$KVM_SET_GUEST_DEBUG_riscv64(r2, 0x4008ae9b, &(0x7f0000000000)={0x3, 0x0, {[0x6, 0x8001, 0x1, 0x2, 0x3fd, 0x3, 0x9, 0x1]}})
+r10 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x34)
+ioctl$KVM_CREATE_IRQCHIP(r10, 0xae60)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x1000001, 0x1010, r2, 0xcf40000)
+
+1m16.430678321s ago: executing program 5 (id=990):
+mmap(&(0x7f0000008000/0x2000)=nil, 0x2000, 0x1000004, 0x1010, 0xffffffffffffffff, 0x28425000) (async)
+mmap(&(0x7f0000008000/0x2000)=nil, 0x2000, 0x1000004, 0x1010, 0xffffffffffffffff, 0x28425000)
+ioctl$KVM_CAP_DIRTY_LOG_RING(0xffffffffffffffff, 0x4068aea3, 0x0)
+munmap(&(0x7f00005ad000/0x800000)=nil, 0x800000)
+mmap(&(0x7f00003fe000/0xc00000)=nil, 0xc00000, 0x3, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000c09000/0x3000)=nil, 0x3000, 0x0, 0x4000831, 0xffffffffffffffff, 0x39bf000) (async)
+mmap(&(0x7f0000c09000/0x3000)=nil, 0x3000, 0x0, 0x4000831, 0xffffffffffffffff, 0x39bf000)
+munmap(&(0x7f0000008000/0x2000)=nil, 0x2000)
+mmap(&(0x7f0000009000/0x3000)=nil, 0x3000, 0x1000004, 0x4008032, 0xffffffffffffffff, 0x83ce4000)
+r0 = eventfd2(0x8, 0x801)
+mmap(&(0x7f000080a000/0x1000)=nil, 0x1000, 0x3000007, 0x20010, r0, 0xbcc2000) (async)
+mmap(&(0x7f000080a000/0x1000)=nil, 0x1000, 0x3000007, 0x20010, r0, 0xbcc2000)
+write$eventfd(0xffffffffffffffff, &(0x7f0000001640)=0x100000000, 0x8)
+mmap(&(0x7f000086c000/0x1000)=nil, 0x1000, 0x2000000, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x32, 0xffffffffffffffff, 0x0) (async)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x32, 0xffffffffffffffff, 0x0)
+r1 = openat$kvm(0xffffffffffffff9c, 0x0, 0xbf5c9829a90808ac, 0x0)
+ioctl$KVM_GET_STATS_FD_vm(0xffffffffffffffff, 0xaece) (async)
+r2 = ioctl$KVM_GET_STATS_FD_vm(0xffffffffffffffff, 0xaece)
+ioctl$KVM_GET_REG_LIST(r2, 0xc008aeb0, &(0x7f0000000000)={0x2, [0x9, 0x23db]})
+mmap(&(0x7f0000007000/0x3000)=nil, 0x3000, 0x3, 0x12, r1, 0x0)
+munmap(&(0x7f0000e58000/0x4000)=nil, 0x4000) (async)
+munmap(&(0x7f0000e58000/0x4000)=nil, 0x4000)
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000040), 0x84000, 0x0)
+
+1m13.581403301s ago: executing program 1 (id=991):
+r0 = eventfd2(0x9, 0x80800)
+ioctl$KVM_SET_USER_MEMORY_REGION(0xffffffffffffffff, 0x4020ae46, 0x0) (async)
+close(r0) (async)
+r1 = openat$kvm(0x0, &(0x7f0000000080), 0x0, 0x0)
+r2 = ioctl$KVM_CREATE_VM(r1, 0xae01, 0x0)
+syz_kvm_setup_syzos_vm$riscv64(r2, &(0x7f0000c00000/0x400000)=nil)
+r3 = ioctl$KVM_CREATE_VCPU(r2, 0xae41, 0x1)
+ioctl$KVM_SET_GUEST_DEBUG_riscv64(r3, 0x4008ae9b, 0x0) (async)
+mmap(&(0x7f0000000000/0x400000)=nil, 0x400000, 0x2000012, 0x13, r0, 0x23a24000) (async)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0xb, 0x2010, 0xffffffffffffffff, 0xf6861000)
+
+1m8.217236159s ago: executing program 0 (id=992):
+r0 = openat$kvm(0xffffffffffffff9c, &(0x7f00000000c0), 0x20100, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x22)
+openat$kvm(0xffffffffffffff9c, 0x0, 0x389003, 0x0)
+r2 = openat$kvm(0xffffffffffffff9c, &(0x7f0000001280), 0x123000, 0x0)
+munmap(&(0x7f0000ffc000/0x4000)=nil, 0x4000)
+mmap(&(0x7f0000ff9000/0x4000)=nil, 0x4000, 0xd, 0x4008032, 0xffffffffffffffff, 0xe5846000)
+close(r2)
+mmap(&(0x7f0000000000/0x3000)=nil, 0x3000, 0x300003f, 0x82031, 0xffffffffffffffff, 0x37412000)
+openat$kvm(0xffffffffffffff9c, &(0x7f00000001c0), 0x20000, 0x0)
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000140), 0x48001, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x7, 0x31, 0xffffffffffffffff, 0x8001000)
+ioctl$KVM_CLEAR_DIRTY_LOG(r1, 0xc018aec0, &(0x7f0000000500)={0x8100, 0x200, 0x180, 0x0})
+mmap(&(0x7f0000000000/0x8000)=nil, 0x8000, 0x300000a, 0x40032, 0xffffffffffffffff, 0x0)
+
+1m2.722052196s ago: executing program 2 (id=993):
+r0 = openat$kvm(0x0, &(0x7f0000000080), 0x0, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x0)
+mmap(&(0x7f000003c000/0x3000)=nil, 0x3000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000040), 0x22ed40, 0x0)
+ioctl$KVM_GET_VCPU_MMAP_SIZE(r0, 0xae04)
+ioctl$KVM_CREATE_DEVICE(r1, 0xc00caee0, &(0x7f0000000000)={0x8, 0xffffffffffffffff, 0x1})
+r2 = eventfd2(0x9, 0x80800)
+ioctl$KVM_SET_USER_MEMORY_REGION(0xffffffffffffffff, 0x4020ae46, 0x0)
+close(r2)
+syz_kvm_setup_syzos_vm$riscv64(0xffffffffffffffff, &(0x7f0000000000/0x400000)=nil)
+r3 = ioctl$KVM_CREATE_VCPU(r1, 0xae41, 0x0)
+ioctl$KVM_GET_MP_STATE(r3, 0x8004ae98, 0x0)
+
+57.742657349s ago: executing program 5 (id=994):
+r0 = eventfd2(0xfffff001, 0x1)
+dup(r0)
+r1 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000800), 0x240, 0x0)
+ioctl$KVM_CHECK_EXTENSION(r1, 0xc0189436, 0xfffffffffffff7ff)
+mmap(&(0x7f0000ffb000/0x3000)=nil, 0x3000, 0x6, 0x10, r0, 0x4660c000)
+mmap(&(0x7f0000000000/0x8000)=nil, 0x8000, 0x300000a, 0x110, 0xffffffffffffffff, 0x0)
+
+53.286893281s ago: executing program 4 (id=995):
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000940), 0x801, 0x0) (async)
+mmap(&(0x7f0000008000/0x1000)=nil, 0x1000, 0x2, 0x32, 0xffffffffffffffff, 0x0) (async, rerun: 32)
+r0 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000800), 0x240, 0x0) (async, rerun: 32)
+r1 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000040), 0x80202, 0x0)
+ioctl$KVM_CHECK_EXTENSION(r1, 0xc0189436, 0x1ffffd) (async)
+r2 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x100, 0x0)
+ioctl$KVM_CHECK_EXTENSION(r2, 0x5452, 0x200004) (async)
+r3 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x3c) (async)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x0, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x32, 0xffffffffffffffff, 0x0) (async)
+r4 = ioctl$KVM_CREATE_VCPU(r3, 0xae41, 0x0)
+mmap(&(0x7f0000006000/0x4000)=nil, 0x4000, 0x1000000, 0x11, r4, 0xca23b000) (async)
+syz_kvm_setup_syzos_vm$riscv64(0xffffffffffffffff, &(0x7f0000000000/0x400000)=nil)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x32, 0xffffffffffffffff, 0x4000)
+
+52.841829713s ago: executing program 1 (id=996):
+r0 = openat$kvm(0x0, &(0x7f0000000080), 0x28181, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x24)
+r2 = syz_kvm_setup_syzos_vm$riscv64(r1, &(0x7f0000c00000/0x400000)=nil)
+syz_kvm_add_vcpu$riscv64(r2, &(0x7f00000000c0)={0x0, 0x0}, 0x0, 0x0)
+ioctl$KVM_CREATE_DEVICE(r1, 0xc00caee0, &(0x7f0000000180)={0xb, <r3=>0xffffffffffffffff})
+ioctl$KVM_SET_DEVICE_ATTR(r3, 0x4018aee1, &(0x7f00000001c0)=@attr_riscv64=@attr_ctrl={0x0, 0x2, 0x0, 0x0})
+ioctl$KVM_IRQ_LINE(r1, 0x4008ae61, &(0x7f0000000000)={0x6, 0x1})
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x44032, 0xffffffffffffffff, 0x0)
+openat$kvm(0xffffffffffffff9c, 0x0, 0x389003, 0x0)
+write$eventfd(0xffffffffffffffff, 0x0, 0x0)
+munmap(&(0x7f00005ad000/0x800000)=nil, 0x800000)
+mmap(&(0x7f00003fe000/0xc00000)=nil, 0xc00000, 0x3, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000002000/0x3000)=nil, 0x3000, 0x3000000, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x32, 0xffffffffffffffff, 0x0)
+r4 = openat$kvm(0x0, &(0x7f0000000080), 0x28181, 0x0)
+r5 = ioctl$KVM_CREATE_VM(r4, 0xae01, 0x0)
+mmap(&(0x7f0000ffa000/0x3000)=nil, 0x3000, 0x1000001, 0xc031, 0xffffffffffffffff, 0xfb80b000)
+ioctl$KVM_CREATE_DEVICE(r5, 0xc00caee0, &(0x7f0000000180)={0xb, <r6=>0xffffffffffffffff})
+ioctl$KVM_HAS_DEVICE_ATTR(r6, 0x4018aee3, &(0x7f0000000040)=@attr_riscv64=@attr_aplic={0x0, 0x3, @valid=0x2004, 0x0})
+mmap(&(0x7f0000000000/0x400000)=nil, 0x400000, 0x2000000, 0x831, 0xffffffffffffffff, 0x23a24000)
+munmap(&(0x7f0000008000/0x2000)=nil, 0x2000)
+ioctl$KVM_CLEAR_DIRTY_LOG(r6, 0xc018aec0, &(0x7f0000000600)={0x1fe, 0x100, 0xc0, &(0x7f0000000200)=[0x9, 0x0, 0x5, 0x81, 0x7, 0x1, 0x7, 0x2000000000000, 0x2, 0x1000, 0x0, 0xffffffffffffffff, 0x8a, 0x4, 0x40, 0x0, 0x9, 0x7f, 0x1000000, 0x5, 0x3, 0x0, 0x2, 0x9, 0x5, 0x2f, 0x7fff, 0xfd, 0x9, 0x8, 0x8, 0x8001, 0x57f9480e, 0x2, 0x8, 0x6, 0xfff, 0x9, 0x8, 0x0, 0x101, 0x1, 0x8, 0xd3e, 0x8, 0x8, 0x5, 0x7, 0x9, 0x4, 0x4, 0x6, 0x8000, 0x7fff, 0x2, 0xc, 0xffffffffffffff68, 0x6, 0xe0000000000000, 0x8, 0xc, 0xfffffffffffffffe, 0xe, 0x80000001, 0x3ff, 0x1, 0x2, 0x4, 0x8, 0x3, 0xfffffffffffffffd, 0xaf, 0x3, 0x7, 0xc, 0xfff, 0x8000000000000001, 0x4, 0x79, 0xac, 0x4, 0x3, 0x1, 0xd, 0xb, 0x9, 0x0, 0x1, 0x101, 0x6, 0x20, 0x7ea2, 0x4, 0x7, 0x3, 0x2, 0xffffffff, 0x4, 0x191, 0xf2a0, 0x1, 0xfffffffffffffffa, 0x852d, 0x7, 0x8, 0x43, 0x7, 0x36e, 0x9, 0x8000000000000000, 0x8001, 0x1, 0x100000000, 0x5, 0x5, 0x5, 0x7ff, 0x9, 0x200, 0x7, 0x9, 0x3ff, 0xc4, 0x0, 0x80, 0x56, 0x6]})
+munmap(&(0x7f00000dc000/0x2000)=nil, 0x2000)
+r7 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x40, 0x0)
+ioctl$KVM_CREATE_VM(r7, 0xae01, 0x2c)
+openat$kvm(0xffffffffffffff9c, 0x0, 0x800, 0x0)
+r8 = syz_kvm_add_vcpu$riscv64(0x0, &(0x7f00000004c0)={0x0, &(0x7f0000000080)=[@memop={0x6e, 0x38, {0x6b, 0x359, 0x0, 0x1, 0x1}}, @code={0xa, 0x3c, {"5730002c4700000233000002572000ec5300002a27700088077000e0331000282f30000e070000c1"}}, @wrs={0x82, 0x18}, @sbi_ecall={0x8c, 0x50, @susp={[0x7, 0x3, 0x5, 0x6, 0x8000000000000000, 0xffffffffffffffff], 0x1}}, @sbi_ecall={0x8c, 0x50, @hsm={[0x2d2, 0x30, 0x2, 0x1, 0x4, 0x8], 0x1}}, @wrs={0x82, 0x18, {0x1}}, @csrop={0x64, 0x30, {@valid=0x16, 0x1, 0x2, 0x10}}, @wfi={0x78, 0x10}, @uexit={0x0, 0x18, 0x7fffffff}, @memop={0x6e, 0x38, {0x6, 0x46}}, @sbi_ecall={0x8c, 0x50, @sta={[0x3, 0x5, 0x317, 0x0, 0xfffffffffffffffa, 0x2], 0x3}}, @csrop={0x64, 0x30, {@any=0x887, 0x0, 0x6, 0x10}}, @sbi_ecall={0x8c, 0x50, @dbcn={[0x1, 0xffffffffffffccdf, 0x4, 0x3, 0x2, 0x0, 0x6]}}, @code={0xa, 0x3c, {"3b2000202f0000802f3000027300d000576000a45300005c0760008157100148572000ac275000c8"}}, @wrs={0x82, 0x18, {0x1}}, @memop={0x6e, 0x38, {0x7, 0x163, 0x8, 0xf}}, @csrop={0x64, 0x30, {@valid=0x105, 0x15, 0x3, 0x1a}}, @uexit={0x0, 0x18, 0x3}, @wfi={0x78, 0x10}, @wfi={0x78, 0x10}, @code={0xa, 0x3c, {"573000802f30004207000004574000305720008427700048576000422f0000c6531000a2575000a4"}}], 0x3d4}, &(0x7f0000000500)=[@featur1={0x1, 0x2}], 0x1)
+r9 = ioctl$KVM_GET_STATS_FD_cpu(r8, 0xaece)
+ioctl$KVM_GET_VCPU_MMAP_SIZE(r9, 0xae04)
+ioctl$KVM_CHECK_EXTENSION(r9, 0xae03, 0x4)
+
+45.277765922s ago: executing program 3 (id=997):
+r0 = ioctl$KVM_GET_VCPU_MMAP_SIZE(0xffffffffffffffff, 0xae04)
+r1 = ioctl$KVM_CREATE_VCPU(0xffffffffffffffff, 0xae41, 0x2)
+mmap$KVM_VCPU(&(0x7f0000ff5000/0xa000)=nil, r0, 0x5, 0x810, r1, 0x0)
+close(r1)
+r2 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x80, 0x0)
+ioctl$KVM_CHECK_EXTENSION(r2, 0xae03, 0x3ff)
+ioctl$KVM_CREATE_DEVICE(0xffffffffffffffff, 0xc00caee0, &(0x7f0000000040)={0x1, <r3=>0xffffffffffffffff, 0x1})
+ioctl$KVM_GET_DEVICE_ATTR(r3, 0x4018aee2, &(0x7f00000000c0)=@attr_arm64={0x0, 0x0, 0x0, &(0x7f0000000080)=0x7})
+ioctl$KVM_GET_VCPU_MMAP_SIZE(r2, 0xae04)
+ioctl$KVM_GET_DEVICE_ATTR(r3, 0x4018aee2, &(0x7f0000000140)=@attr_other={0x0, 0x6, 0xffffffffffff0000, &(0x7f0000000100)=0x3})
+mmap(&(0x7f0000ff3000/0x4000)=nil, 0x4000, 0x2000000, 0x110, r3, 0xac677000)
+ioctl$KVM_GET_DEVICE_ATTR(r3, 0x4018aee2, &(0x7f00000001c0)=@attr_riscv64=@attr_addr={0x0, 0x1, @imsic=0x3, &(0x7f0000000180)=0xabd})
+mmap$KVM_VCPU(&(0x7f0000ff4000/0x3000)=nil, r0, 0x8, 0x12, r1, 0x0)
+fallocate(r2, 0x25, 0x100000000, 0x4)
+ioctl$KVM_RUN(0xffffffffffffffff, 0xae80, 0x0)
+ioctl$KVM_GET_DIRTY_LOG(0xffffffffffffffff, 0x4010ae42, &(0x7f0000000200)={0x0, 0x0, &(0x7f0000ff8000/0x3000)=nil})
+r4 = ioctl$KVM_CREATE_VCPU(0xffffffffffffffff, 0xae41, 0x1)
+ioctl$KVM_SET_SIGNAL_MASK(r4, 0x4004ae8b, &(0x7f0000000240)={0x5e, "8c56ab79c035f50d33bddbc2a0702570a680a458ab6c17a2f1eed7546294c479d8ad89601045f3afbd759bfebfe30a62d0b2310dd010e913b9772a7334ead830be01dececbd30abd4e615b429f9fca59bcf978b420e1d8f5d58ae233bc84"})
+close(r1)
+r5 = ioctl$KVM_CREATE_VCPU(0xffffffffffffffff, 0xae41, 0x1)
+ioctl$KVM_SET_SREGS(r5, 0x4000ae84, &(0x7f00000002c0)={{0x77000, 0xeeef0000, 0x9, 0x14, 0x2, 0x3, 0xb8, 0x9, 0xff, 0x1, 0x0, 0xe}, {0x54000, 0x80a0000, 0xa, 0x8, 0x41, 0x4, 0x0, 0x7, 0x3, 0x7, 0x2, 0x81}, {0x4, 0x30000, 0x3, 0xa, 0x2, 0x2, 0xb, 0x0, 0x7a, 0x8, 0x5, 0xc}, {0xeeee0000, 0x30000, 0xd, 0x8, 0x6, 0x6, 0x8, 0x5, 0x16, 0x6, 0x9, 0x7}, {0x30000, 0xb000, 0xf, 0x34, 0x6, 0xf0, 0x2, 0x2, 0x7, 0x80, 0xd, 0x1}, {0xeeee0000, 0x2000, 0x5, 0x2, 0x0, 0x0, 0x3e, 0xb, 0x0, 0x1, 0x5a}, {0x41000, 0xeeef0000, 0x0, 0x30, 0xd5, 0x81, 0x1, 0x3, 0xa0, 0x4, 0x6, 0x5}, {0x40000, 0xf000, 0xd, 0xfe, 0x1, 0x3, 0x10, 0xfd, 0xff, 0xf7, 0x9}, {0xb000, 0x7ff}, {0x200000}, 0x20000020, 0x0, 0x7000, 0x640080, 0xc, 0x0, 0x80a0000, [0x5, 0x6, 0x1, 0xfffffffffffffff7]})
+ioctl$KVM_RUN(r4, 0xae80, 0x0)
+ioctl$KVM_SET_SREGS(r1, 0x4000ae84, &(0x7f0000000400)={{0xdddd1000, 0xb000, 0x9, 0x0, 0x3, 0x1, 0x7, 0x7, 0x19, 0xf4, 0x7e, 0x5}, {0x7000, 0x1, 0xd, 0xb, 0x4, 0xc, 0xbe, 0x5, 0x5a, 0x81, 0x3, 0x3}, {0xdddd1000, 0xeeef0000, 0xc, 0x7f, 0x5, 0xb, 0x0, 0x0, 0x4, 0xfd, 0x7, 0x40}, {0x26000, 0x5000, 0x0, 0x7, 0xf, 0x0, 0xff, 0x8, 0xf7, 0x0, 0x9, 0x2}, {0x4, 0x1, 0x8, 0x9, 0xb, 0x6, 0x8, 0x8, 0x9, 0x6, 0x8, 0xaa}, {0x58000, 0x8000000, 0xa, 0x3, 0xb, 0x7, 0x8, 0x9, 0x3, 0x7, 0x5, 0x8}, {0x41000, 0x40000, 0x9, 0x0, 0xa, 0x0, 0x2, 0x81, 0x2, 0x9, 0x2, 0x3}, {0x4, 0x0, 0x9, 0xb, 0x7, 0x1, 0x1, 0x7, 0x8, 0x2, 0xe, 0x8}, {0xb000, 0x4}, {0xc000, 0x4}, 0xc0000002, 0x0, 0xffff1000, 0x6c2, 0x0, 0x3001, 0xdddd1000, [0x4000000000000, 0x6, 0x6, 0xfdc]})
+mmap(&(0x7f0000ffa000/0x2000)=nil, 0x2000, 0x1000004, 0x12, r4, 0xfddc2000)
+ioctl$KVM_GET_DEVICE_ATTR(r3, 0x4018aee2, &(0x7f0000000580)=@attr_other={0x0, 0x7ff, 0x0, &(0x7f0000000540)=0x1})
+r6 = ioctl$KVM_CREATE_VM(r2, 0xae01, 0x32)
+ioctl$KVM_CHECK_EXTENSION_VM(r6, 0xae03, 0xffffffffffff7fff)
+ioctl$KVM_GET_STATS_FD_vm(r6, 0xaece)
+ioctl$KVM_GET_MP_STATE(r4, 0x8004ae98, &(0x7f00000005c0))
+ioctl$KVM_GET_DEVICE_ATTR_vcpu(0xffffffffffffffff, 0x4018aee2, &(0x7f0000000640)=@attr_irq_timer={0x0, 0x1, 0x0, &(0x7f0000000600)=0x1d})
+
+43.530514376s ago: executing program 5 (id=998):
+mmap(&(0x7f0000ffb000/0x2000)=nil, 0x2000, 0x200000a, 0x44033, 0xffffffffffffffff, 0x0)
+ioctl$KVM_HAS_DEVICE_ATTR_vm(0xffffffffffffffff, 0x4018aee3, &(0x7f0000000080)=@attr_other={0x0, 0x5, 0x9, 0x0})
+gettid()
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x44032, 0xffffffffffffffff, 0x0)
+
+42.456826558s ago: executing program 0 (id=999):
+r0 = openat$kvm(0x0, &(0x7f0000000080), 0x0, 0x0)
+r1 = eventfd2(0xf, 0x80800)
+ioctl$KVM_CHECK_EXTENSION(r1, 0x541b, 0x402)
+r2 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x0)
+eventfd2(0x6, 0x1)
+r3 = ioctl$KVM_CREATE_VCPU(r2, 0xae41, 0x2)
+mmap$KVM_VCPU(&(0x7f0000009000/0x1000)=nil, 0x0, 0x3, 0x100010, r3, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+r4 = ioctl$KVM_CREATE_VCPU(r2, 0xae41, 0x0)
+ioctl$KVM_RUN(r4, 0xae80, 0x1f)
+
+40.799745039s ago: executing program 2 (id=1000):
+mmap(&(0x7f0000000000/0x3000)=nil, 0x3000, 0x300003f, 0x82031, 0xffffffffffffffff, 0x37412000)
+ioctl$KVM_CAP_DIRTY_LOG_RING(0xffffffffffffffff, 0x4068aea3, 0x0)
+munmap(&(0x7f00005ad000/0x800000)=nil, 0x800000)
+mmap(&(0x7f00003fe000/0xc00000)=nil, 0xc00000, 0x3, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000c09000/0x3000)=nil, 0x3000, 0x0, 0x4000831, 0xffffffffffffffff, 0x39bf000)
+r0 = getpid()
+r1 = gettid()
+tgkill(r0, r1, 0xb)
+munmap(&(0x7f0000008000/0x2000)=nil, 0x2000)
+munmap(&(0x7f0000ffe000/0x1000)=nil, 0x1000)
+mmap(&(0x7f0000009000/0x3000)=nil, 0x3000, 0x1000004, 0x810, 0xffffffffffffffff, 0x83ce4000)
+munmap(&(0x7f0000e0f000/0x2000)=nil, 0x2000)
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000140), 0x48001, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x7, 0x31, 0xffffffffffffffff, 0x8001000)
+
+32.463831301s ago: executing program 4 (id=1001):
+r0 = openat$kvm(0x0, &(0x7f0000000080), 0x0, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x0)
+eventfd2(0x6, 0x1)
+mmap$KVM_VCPU(&(0x7f0000009000/0x1000)=nil, 0x0, 0x3, 0x11, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x400000)=nil, 0x400000, 0x2000000, 0x831, 0xffffffffffffffff, 0x23a24000)
+munmap(&(0x7f0000008000/0x2000)=nil, 0x2000)
+munmap(&(0x7f00000dc000/0x2000)=nil, 0x2000)
+mmap(&(0x7f0000002000/0x3000)=nil, 0x3000, 0x3000000, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+r2 = ioctl$KVM_CREATE_VCPU(r1, 0xae41, 0x0)
+ioctl$KVM_RUN(r2, 0xae80, 0x1f)
+
+24.455184839s ago: executing program 5 (id=1002):
+munmap(&(0x7f0000d19000/0x2000)=nil, 0x2000)
+r0 = ioctl$KVM_CREATE_VM(0xffffffffffffffff, 0xae01, 0x25)
+r1 = ioctl$KVM_CREATE_VCPU(0xffffffffffffffff, 0xae41, 0x2)
+syz_kvm_setup_cpu$riscv64(r0, r1, &(0x7f0000d19000/0x18000)=nil, &(0x7f0000000140)=[{0x0, &(0x7f0000000100)="275000e433100068576000dc2f100064570000602f3000c0270000042f0000e0276000802760006c", 0x28}], 0x1, 0x0, &(0x7f0000000180)=[@featur2={0x1, 0x7fff}], 0x1)
+r2 = openat$kvm(0x0, &(0x7f0000000040), 0x0, 0x0)
+r3 = ioctl$KVM_CREATE_VM(r2, 0xae01, 0x0)
+r4 = ioctl$KVM_GET_VCPU_MMAP_SIZE(r2, 0xae04)
+openat$kvm(0xffffffffffffff9c, 0x0, 0x10400, 0x0)
+r5 = mmap$KVM_VCPU(&(0x7f0000009000/0x1000)=nil, r4, 0x3, 0x4010, 0xffffffffffffffff, 0x0)
+r6 = ioctl$KVM_CREATE_VCPU(r3, 0xae41, 0x2)
+syz_kvm_assert_syzos_uexit$riscv64(0xffffffffffffffff, r5, 0xffffffffffffffff)
+syz_kvm_assert_reg$riscv64(r6, 0x8030000003000003, 0x1f)
+munmap(&(0x7f0000d19000/0x3000)=nil, 0x3000)
+r7 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x389003, 0x0)
+dup(r7)
+dup3(r2, r3, 0x0)
+mmap(&(0x7f0000d19000/0x2000)=nil, 0x2000, 0x8, 0x2010, 0xffffffffffffffff, 0xd4658000)
+ioctl$KVM_CAP_DIRTY_LOG_RING(r3, 0x4068aea3, &(0x7f0000000080)={0xc0, 0x0, 0x6000})
+
+23.558061379s ago: executing program 3 (id=1003):
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x4000010, 0xffffffffffffffff, 0x3000)
+
+19.797302533s ago: executing program 1 (id=1004):
+r0 = ioctl$KVM_GET_STATS_FD_vm(0xffffffffffffffff, 0xaece)
+r1 = eventfd2(0x3, 0x1)
+ioctl$KVM_IOEVENTFD(r0, 0x4040ae79, &(0x7f0000000000)={0x1, 0x5000, 0x8, r1, 0x2})
+ioctl$KVM_CAP_DIRTY_LOG_RING(r0, 0x4068aea3, &(0x7f0000000040)={0xc0, 0x0, 0x18000})
+close(r1)
+fallocate(0xffffffffffffffff, 0x22, 0x6, 0x6)
+ioctl$KVM_CLEAR_DIRTY_LOG(r0, 0xc018aec0, &(0x7f00000004c0)={0x5, 0x1c0, 0x280, &(0x7f00000000c0)=[0x8000000000000001, 0x6, 0x3, 0x4, 0x5, 0x1174, 0x5, 0x3, 0x40000000000000, 0x6, 0x7, 0x1, 0xfffffffffffffff8, 0x4, 0x1, 0x8000000000000001, 0x0, 0x2, 0x4, 0x1, 0x7, 0xffffffffffffffac, 0x1, 0x1, 0xfffffffffffffffe, 0x6b32, 0x0, 0x6, 0x0, 0xb348, 0x8, 0x4, 0x8, 0x3, 0x8, 0x10001, 0xe, 0x3, 0x4, 0x5f1, 0xba, 0x5, 0x0, 0xc6f2, 0x6, 0x7, 0xfff, 0x6, 0x4, 0xf8b8, 0xe, 0x5, 0x9, 0x21c, 0x9, 0x5, 0x40, 0x3c3000000000000, 0x6, 0x7, 0xd26, 0x8, 0x7, 0x1, 0xe2c, 0xff, 0x6, 0x401, 0x6, 0x7fff, 0x1, 0x0, 0x0, 0x2, 0x8000000000000001, 0x3, 0x0, 0x4edf, 0x9, 0x1, 0x10000, 0x56ad, 0x920, 0x3, 0x7, 0x6f0, 0xcb02, 0x8, 0x8000000000000000, 0x2, 0x9, 0xfd, 0xded2, 0x4000000000, 0x5, 0x0, 0xfffffffffffffff7, 0x9, 0xf, 0xfffffffffffffe4b, 0x10000, 0xb9, 0x90, 0x9, 0xffffffff, 0x4, 0x3, 0x1, 0x1, 0x4, 0xffff, 0x101, 0xcaa4, 0x100000000, 0x5d79, 0x4, 0x6eff7193, 0x0, 0x9, 0x3, 0xef3b, 0x7a7c, 0x10000, 0x1ff, 0xe5, 0x9, 0x2, 0x9]})
+r2 = ioctl$KVM_GET_STATS_FD_cpu(r0, 0xaece)
+ioctl$KVM_GET_API_VERSION(0xffffffffffffffff, 0xae00, 0x0)
+ioctl$KVM_SET_ONE_REG(r0, 0x4010aeac, &(0x7f0000000540)=@arm64_fw={0x6030000000140003, &(0x7f0000000500)=0x897b})
+mmap(&(0x7f0000fff000/0x1000)=nil, 0x1000, 0x4, 0x1010, r1, 0x1e42000)
+fallocate(r0, 0x13, 0x7, 0x7)
+r3 = dup(r0)
+ioctl$KVM_SET_ONE_REG(r3, 0x4010aeac, &(0x7f00000005c0)=@riscv64_f={0x802000000500001c, &(0x7f0000000580)=0x1748})
+ioctl$KVM_SET_ONE_REG(r3, 0x4010aeac, &(0x7f0000000640)=@riscv64_config={0x4018000000080000, &(0x7f0000000600)=0x4})
+ioctl$KVM_CREATE_DEVICE(r0, 0xc00caee0, &(0x7f0000000680)={0x2, <r4=>0xffffffffffffffff})
+mmap(&(0x7f0000fff000/0x1000)=nil, 0x1000, 0x1000004, 0x10, r4, 0x6c262000)
+ioctl$KVM_GET_SREGS(r2, 0x8000ae83, &(0x7f00000006c0))
+ioctl$KVM_IRQ_LINE(r3, 0x4008ae61, &(0x7f0000000800)={0x2, 0x6d})
+ioctl$KVM_CAP_DIRTY_LOG_RING(r0, 0x4068aea3, &(0x7f0000000840)={0xc0, 0x0, 0x4000})
+r5 = dup3(r0, r2, 0x0)
+write$eventfd(r5, &(0x7f00000008c0)=0x100000001, 0x8)
+fallocate(0xffffffffffffffff, 0x20, 0x5, 0x7)
+r6 = ioctl$KVM_CREATE_VM(r2, 0xae01, 0x34)
+ioctl$KVM_CREATE_VCPU(r6, 0xae41, 0x2)
+ioctl$KVM_SET_USER_MEMORY_REGION(r6, 0x4020ae46, &(0x7f0000000900)={0xeaf6c2c6af613030, 0x4, 0xc000, 0x2000, &(0x7f0000ffe000/0x2000)=nil})
+ioctl$KVM_CREATE_DEVICE(r2, 0xc00caee0, &(0x7f0000000940)={0x5, <r7=>0xffffffffffffffff, 0x1})
+ioctl$KVM_HAS_DEVICE_ATTR(r7, 0x4018aee3, &(0x7f00000009c0)=@attr_other={0x0, 0x3, 0x3, &(0x7f0000000980)=0x9})
+fallocate(r0, 0x60, 0x4, 0xebd)
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000a00), 0x50200, 0x0)
+
+17.708794367s ago: executing program 0 (id=1005):
+r0 = openat$kvm(0x0, &(0x7f0000000080), 0x0, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x0)
+r2 = syz_kvm_setup_syzos_vm$riscv64(r1, &(0x7f0000c00000/0x400000)=nil)
+r3 = syz_kvm_add_vcpu$riscv64(r2, &(0x7f00000000c0)={0x0, 0x0}, 0x0, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+r4 = ioctl$KVM_GET_VCPU_MMAP_SIZE(r0, 0xae04)
+r5 = mmap$KVM_VCPU(&(0x7f0000009000/0x1000)=nil, r4, 0x3, 0x110, r3, 0x0)
+ioctl$KVM_RUN(r3, 0xae80, 0x0)
+syz_kvm_assert_syzos_uexit$riscv64(r3, r5, 0xffffffffffffffff)
+ioctl$KVM_PRE_FAULT_MEMORY(r3, 0xc040aed5, &(0x7f0000000000)={0x7000, 0x111000})
+ioctl$KVM_SET_USER_MEMORY_REGION(r1, 0x4020ae46, &(0x7f00000001c0)={0x101ff, 0x0, 0x59000, 0x2000, &(0x7f0000ffc000/0x2000)=nil})
+r6 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000800), 0x240, 0x0)
+r7 = ioctl$KVM_CREATE_VM(r6, 0xae01, 0x3c)
+ioctl$KVM_CREATE_VCPU(r7, 0xae41, 0x0)
+syz_kvm_setup_syzos_vm$riscv64(r7, &(0x7f000000a000/0x400000)=nil)
+ioctl$KVM_CREATE_DEVICE(r1, 0xc00caee0, &(0x7f0000000100)={0x7, <r8=>0xffffffffffffffff, 0x1})
+mmap(&(0x7f0000ffe000/0x1000)=nil, 0x1000, 0x6, 0x12, r8, 0x7f097000)
+r9 = ioctl$KVM_CREATE_VCPU(r7, 0xae41, 0x1)
+r10 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000080), 0xa001, 0x0)
+ioctl$KVM_CHECK_EXTENSION(r10, 0xae03, 0x9)
+ioctl$KVM_SET_ONE_REG(r9, 0x4010aeac, &(0x7f0000000080)=@riscv64_sbi_sta={0x803000000a000001, &(0x7f00000000c0)=0xe9})
+ioctl$KVM_HAS_DEVICE_ATTR_vcpu(r3, 0x4018aee3, &(0x7f0000000180)=@attr_pmu_irq={0x0, 0x1, 0x1, &(0x7f0000000040)=0x101})
+ioctl$KVM_GET_STATS_FD_vm(r1, 0xaece)
+
+17.330498287s ago: executing program 2 (id=1006):
+r0 = openat$kvm(0x0, &(0x7f0000000080), 0x0, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x0)
+eventfd2(0x6, 0x1)
+r2 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000340), 0x22000, 0x0)
+r3 = ioctl$KVM_CREATE_VM(r2, 0xae01, 0xc)
+r4 = ioctl$KVM_CREATE_VM(r2, 0xae01, 0xd)
+r5 = dup3(0xffffffffffffffff, r4, 0x0)
+ioctl$KVM_GET_VCPU_MMAP_SIZE(r5, 0xae04)
+r6 = ioctl$KVM_CREATE_VCPU(r3, 0xae41, 0x2)
+ioctl$KVM_RUN(r6, 0xae80, 0x0)
+ioctl$KVM_SET_ONE_REG(r6, 0x4010aeac, &(0x7f0000000040)=@riscv64_sbi_sta={0x803000000a000000, &(0x7f0000000000)=0xffffffffffff8000})
+ioctl$KVM_RUN(r6, 0xae80, 0x0)
+mmap$KVM_VCPU(&(0x7f0000009000/0x1000)=nil, 0x0, 0x3, 0x11, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x7, 0x32, 0xffffffffffffffff, 0x0)
+r7 = ioctl$KVM_CREATE_VCPU(r1, 0xae41, 0x0)
+ioctl$KVM_RUN(r7, 0xae80, 0x1f)
+
+8.315120965s ago: executing program 4 (id=1007):
+r0 = eventfd2(0x9, 0x80800)
+ioctl$KVM_SET_USER_MEMORY_REGION(0xffffffffffffffff, 0x4020ae46, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x7, 0x31, 0xffffffffffffffff, 0x4000)
+mmap(&(0x7f0000002000/0x3000)=nil, 0x3000, 0x3000000, 0x32, 0xffffffffffffffff, 0x0)
+r1 = eventfd2(0x8, 0x0)
+write$eventfd(r1, &(0x7f0000000080)=0xfffffffffffffffe, 0x8)
+write$eventfd(r1, &(0x7f0000000000)=0x5, 0x8)
+close(r0)
+
+7.977297961s ago: executing program 3 (id=1008):
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x9e10c3, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x0, 0x44032, 0xffffffffffffffff, 0x0)
+r0 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000140), 0x101d02, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x2000020)
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x100, 0x0)
+syz_kvm_setup_syzos_vm$riscv64(r1, &(0x7f0000003000/0x400000)=nil)
+ioctl$KVM_CREATE_GUEST_MEMFD(0xffffffffffffffff, 0xc040aed4, &(0x7f0000000000)={0x1, 0x5})
+mmap$KVM_VCPU(&(0x7f0000fec000/0x14000)=nil, 0x0, 0x1c, 0xce864c08749d85bb, 0xffffffffffffffff, 0x0)
+r2 = openat$kvm(0x0, &(0x7f0000000080), 0x28181, 0x0)
+r3 = ioctl$KVM_CREATE_VM(r2, 0xae01, 0x0)
+ioctl$KVM_GET_DEVICE_ATTR_vm(r3, 0x4018aee2, 0x0)
+ioctl$KVM_CREATE_DEVICE(r3, 0xc00caee0, &(0x7f0000000180)={0xb, <r4=>0xffffffffffffffff})
+ioctl$KVM_GET_DEVICE_ATTR(r4, 0x4018aee2, &(0x7f0000000100)=@attr_arm64={0x0, 0x0, 0x0, 0x0})
+eventfd2(0x3, 0x800)
+ioctl$KVM_HAS_DEVICE_ATTR_vm(0xffffffffffffffff, 0x4018aee3, 0x0)
+ioctl$KVM_CREATE_VM(0xffffffffffffffff, 0xae01, 0x40)
+r5 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000280), 0x202, 0x0)
+r6 = ioctl$KVM_CREATE_VM(r5, 0xae01, 0x1c)
+ioctl$KVM_GET_API_VERSION(r5, 0xae00, 0x0)
+ioctl$KVM_SET_USER_MEMORY_REGION(0xffffffffffffffff, 0x4020ae46, 0x0)
+ioctl$KVM_IRQFD(0xffffffffffffffff, 0x4020ae76, 0x0)
+ioctl$KVM_CAP_DIRTY_LOG_RING(r6, 0x4068aea3, &(0x7f0000000340)={0xc0, 0x0, 0xc000})
+munmap(&(0x7f0000d19000/0x2000)=nil, 0x2000)
+mmap(&(0x7f0000000000/0x8000)=nil, 0x8000, 0x300000a, 0x40032, 0xffffffffffffffff, 0x0)
+
+3.857041842s ago: executing program 1 (id=1009):
+mmap(&(0x7f0000ffa000/0x3000)=nil, 0x3000, 0x1000001, 0xc031, 0xffffffffffffffff, 0xfb80b000)
+mmap(&(0x7f00003fe000/0xc00000)=nil, 0xc00000, 0x3, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x32, 0xffffffffffffffff, 0x0)
+mmap(&(0x7f0000000000/0x8000)=nil, 0x8000, 0x300000a, 0x40032, 0xffffffffffffffff, 0x0)
+syz_kvm_add_vcpu$riscv64(0x0, 0x0, &(0x7f0000000900)=[@featur1={0x1, 0x100000001}], 0x1)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x3, 0x44032, 0xffffffffffffffff, 0x0)
+close(0xffffffffffffffff)
+mmap(&(0x7f0000000000/0xa000)=nil, 0xa000, 0x0, 0x44032, 0xffffffffffffffff, 0x544ce000)
+mmap(&(0x7f0000000000/0x8000)=nil, 0x8000, 0x300000a, 0x40032, 0xffffffffffffffff, 0x0)
+r0 = openat$kvm(0x0, &(0x7f0000000080), 0x28181, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x24)
+syz_kvm_setup_syzos_vm$riscv64(r1, &(0x7f0000c00000/0x400000)=nil)
+ioctl$KVM_CREATE_DEVICE(r1, 0xc00caee0, &(0x7f0000000180)={0xb, <r2=>0xffffffffffffffff})
+ioctl$KVM_SET_DEVICE_ATTR(r2, 0x4018aee1, &(0x7f00000001c0)=@attr_riscv64=@attr_config={0x0, 0x0, 0x5, &(0x7f0000000100)=0x5})
+munmap(&(0x7f0000ffc000/0x1000)=nil, 0x1000)
+syz_kvm_setup_syzos_vm$riscv64(0xffffffffffffffff, &(0x7f0000c00000/0x400000)=nil)
+ioctl$KVM_IRQ_LINE(r1, 0x4008ae61, &(0x7f0000000000)={0x6, 0x1})
+munmap(&(0x7f0000941000/0x2000)=nil, 0x2000)
+ioctl$KVM_CREATE_VCPU(0xffffffffffffffff, 0xae41, 0x1)
+mmap(&(0x7f0000d89000/0x3000)=nil, 0x3000, 0x4, 0x32, 0xffffffffffffffff, 0x0)
+munmap(&(0x7f00005ad000/0x800000)=nil, 0x800000)
+ioctl$KVM_CHECK_EXTENSION(0xffffffffffffffff, 0xae03, 0x3)
+mmap(&(0x7f0000c81000/0x2000)=nil, 0x2000, 0x100000c, 0x10, r0, 0x5def6000)
+munmap(&(0x7f00005ad000/0x800000)=nil, 0x800000)
+r3 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x400000, 0x0)
+ioctl$KVM_CHECK_EXTENSION(r3, 0xae03, 0xfc5d)
+r4 = syz_kvm_setup_syzos_vm$riscv64(0xffffffffffffffff, &(0x7f0000000000/0x400000)=nil)
+ioctl$KVM_CAP_DIRTY_LOG_RING_ACQ_REL(0xffffffffffffffff, 0x4068aea3, &(0x7f0000000000)={0xdf, 0x0, 0x3000})
+syz_kvm_add_vcpu$riscv64(r4, &(0x7f0000000600)={0x0, 0x0}, 0x0, 0x0)
+openat$kvm(0xffffffffffffff9c, &(0x7f00000000c0), 0x202042, 0x0)
+
+0s ago: executing program 5 (id=1010):
+mmap(&(0x7f0000000000/0x8000)=nil, 0x8000, 0x300000a, 0x40032, 0xffffffffffffffff, 0x0)
+tgkill(0x0, 0xffffffffffffffff, 0x3b)
+r0 = openat$kvm(0xffffffffffffff9c, &(0x7f00000004c0), 0x400, 0x0)
+r1 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000040), 0x80202, 0x0)
+ioctl$KVM_CHECK_EXTENSION(r1, 0xc0189436, 0xffffffffffffffff)
+ioctl$KVM_CAP_DIRTY_LOG_RING(0xffffffffffffffff, 0x4068aea3, 0x0)
+munmap(&(0x7f00005ad000/0x800000)=nil, 0x800000)
+r2 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x1c)
+openat$kvm(0xffffffffffffff9c, &(0x7f00000010c0), 0x40000, 0x0)
+r3 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x80200, 0x0)
+fallocate(r3, 0x20, 0x6, 0x6)
+ioctl$KVM_CHECK_EXTENSION(0xffffffffffffffff, 0xae03, 0x7)
+syz_kvm_setup_cpu$riscv64(r2, 0xffffffffffffffff, &(0x7f0000cdf000/0x18000)=nil, &(0x7f0000000000)=[{0x0, &(0x7f0000000080)="57100748077000a41310001027008022730040105700007433500040571007481b50000007600048", 0x28}], 0x1, 0x0, 0x0, 0x0)
+mmap(&(0x7f0000000000/0x8000)=nil, 0x8000, 0x300000a, 0x40032, 0xffffffffffffffff, 0x0) (async)
+tgkill(0x0, 0xffffffffffffffff, 0x3b) (async)
+openat$kvm(0xffffffffffffff9c, &(0x7f00000004c0), 0x400, 0x0) (async)
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000040), 0x80202, 0x0) (async)
+ioctl$KVM_CHECK_EXTENSION(r1, 0xc0189436, 0xffffffffffffffff) (async)
+ioctl$KVM_CAP_DIRTY_LOG_RING(0xffffffffffffffff, 0x4068aea3, 0x0) (async)
+munmap(&(0x7f00005ad000/0x800000)=nil, 0x800000) (async)
+ioctl$KVM_CREATE_VM(r0, 0xae01, 0x1c) (async)
+openat$kvm(0xffffffffffffff9c, &(0x7f00000010c0), 0x40000, 0x0) (async)
+openat$kvm(0xffffffffffffff9c, &(0x7f0000000000), 0x80200, 0x0) (async)
+fallocate(r3, 0x20, 0x6, 0x6) (async)
+ioctl$KVM_CHECK_EXTENSION(0xffffffffffffffff, 0xae03, 0x7) (async)
+syz_kvm_setup_cpu$riscv64(r2, 0xffffffffffffffff, &(0x7f0000cdf000/0x18000)=nil, &(0x7f0000000000)=[{0x0, &(0x7f0000000080)="57100748077000a41310001027008022730040105700007433500040571007481b50000007600048", 0x28}], 0x1, 0x0, 0x0, 0x0) (async)
+
+kernel console output (not intermixed with test programs):
+
+Warning: Permanently added '[localhost]:8906' (ED25519) to the list of known hosts.
+buildroot login: [  635.411210][ T3116] cgroup: Unknown subsys name 'net'
+[  636.358335][ T3116] cgroup: Unknown subsys name 'cpuset'
+[  636.561563][ T3116] cgroup: Unknown subsys name 'rlimit'
+Setting up swapspace version 1, size = 127995904 bytes
+[  683.628461][ T3116] Adding 124996k swap on ./swap-file.  Priority:0 extents:1 across:124996k 
+[  796.298462][ T3133] bond0: (slave bond_slave_0): Enslaving as an active interface with an up link
+[  797.017059][ T3133] bond0: (slave bond_slave_1): Enslaving as an active interface with an up link
+[  798.734621][ T3132] bond0: (slave bond_slave_0): Enslaving as an active interface with an up link
+[  799.968745][ T3132] bond0: (slave bond_slave_1): Enslaving as an active interface with an up link
+[  800.618668][ T3131] bond0: (slave bond_slave_0): Enslaving as an active interface with an up link
+[  801.393213][ T3129] bond0: (slave bond_slave_0): Enslaving as an active interface with an up link
+[  801.665820][ T3131] bond0: (slave bond_slave_1): Enslaving as an active interface with an up link
+[  801.967465][ T3130] bond0: (slave bond_slave_0): Enslaving as an active interface with an up link
+[  802.563652][ T3129] bond0: (slave bond_slave_1): Enslaving as an active interface with an up link
+[  803.370322][ T3130] bond0: (slave bond_slave_1): Enslaving as an active interface with an up link
+[  804.947134][ T3142] bond0: (slave bond_slave_0): Enslaving as an active interface with an up link
+[  806.049839][ T3142] bond0: (slave bond_slave_1): Enslaving as an active interface with an up link
+[  816.532727][ T3133] hsr_slave_0: entered promiscuous mode
+[  816.574013][ T3133] hsr_slave_1: entered promiscuous mode
+[  821.227032][ T3132] hsr_slave_0: entered promiscuous mode
+[  821.257047][ T3132] hsr_slave_1: entered promiscuous mode
+[  821.292712][ T3132] debugfs: 'hsr0' already exists in 'hsr'
+[  821.306793][ T3132] Cannot create hsr debugfs directory
+[  821.715129][ T3129] hsr_slave_0: entered promiscuous mode
+[  821.747986][ T3129] hsr_slave_1: entered promiscuous mode
+[  821.774188][ T3129] debugfs: 'hsr0' already exists in 'hsr'
+[  821.776544][ T3129] Cannot create hsr debugfs directory
+[  825.688909][ T3130] hsr_slave_0: entered promiscuous mode
+[  825.713849][ T3130] hsr_slave_1: entered promiscuous mode
+[  825.736145][ T3130] debugfs: 'hsr0' already exists in 'hsr'
+[  825.738268][ T3130] Cannot create hsr debugfs directory
+[  826.212611][ T3131] hsr_slave_0: entered promiscuous mode
+[  826.237205][ T3131] hsr_slave_1: entered promiscuous mode
+[  826.253282][ T3131] debugfs: 'hsr0' already exists in 'hsr'
+[  826.254989][ T3131] Cannot create hsr debugfs directory
+[  827.462873][ T3142] hsr_slave_0: entered promiscuous mode
+[  827.487356][ T3142] hsr_slave_1: entered promiscuous mode
+[  827.506847][ T3142] debugfs: 'hsr0' already exists in 'hsr'
+[  827.508545][ T3142] Cannot create hsr debugfs directory
+[  841.947981][ T3133] netdevsim netdevsim2 netdevsim0: renamed from eth0
+[  842.195486][ T3133] 8021q: adding VLAN 0 to HW filter on device netdevsim0
+[  842.894306][ T3133] netdevsim netdevsim2 netdevsim1: renamed from eth1
+[  842.982307][ T3133] 8021q: adding VLAN 0 to HW filter on device netdevsim1
+[  843.424607][ T3133] netdevsim netdevsim2 netdevsim2: renamed from eth2
+[  843.514793][ T3133] 8021q: adding VLAN 0 to HW filter on device netdevsim2
+[  843.856491][ T3133] netdevsim netdevsim2 netdevsim3: renamed from eth3
+[  843.967863][ T3133] 8021q: adding VLAN 0 to HW filter on device netdevsim3
+[  844.826151][ T3132] netdevsim netdevsim5 netdevsim0: renamed from eth0
+[  844.917076][ T3132] 8021q: adding VLAN 0 to HW filter on device netdevsim0
+[  845.013701][ T3132] netdevsim netdevsim5 netdevsim1: renamed from eth1
+[  845.155964][ T3132] 8021q: adding VLAN 0 to HW filter on device netdevsim1
+[  845.318293][ T3132] netdevsim netdevsim5 netdevsim2: renamed from eth2
+[  845.396974][ T3132] 8021q: adding VLAN 0 to HW filter on device netdevsim2
+[  845.784569][ T3132] netdevsim netdevsim5 netdevsim3: renamed from eth3
+[  845.913110][ T3132] 8021q: adding VLAN 0 to HW filter on device netdevsim3
+[  847.842692][ T3129] netdevsim netdevsim4 netdevsim0: renamed from eth0
+[  848.096945][ T3129] 8021q: adding VLAN 0 to HW filter on device netdevsim0
+[  848.235615][ T3129] netdevsim netdevsim4 netdevsim1: renamed from eth1
+[  848.353011][ T3129] 8021q: adding VLAN 0 to HW filter on device netdevsim1
+[  848.456515][ T3129] netdevsim netdevsim4 netdevsim2: renamed from eth2
+[  848.657385][ T3129] 8021q: adding VLAN 0 to HW filter on device netdevsim2
+[  849.162281][ T3129] netdevsim netdevsim4 netdevsim3: renamed from eth3
+[  849.297348][ T3129] 8021q: adding VLAN 0 to HW filter on device netdevsim3
+[  851.352207][ T3142] netdevsim netdevsim0 netdevsim0: renamed from eth0
+[  851.517879][ T3142] 8021q: adding VLAN 0 to HW filter on device netdevsim0
+[  851.768597][ T3142] netdevsim netdevsim0 netdevsim1: renamed from eth1
+[  851.875909][ T3142] 8021q: adding VLAN 0 to HW filter on device netdevsim1
+[  851.928155][ T3142] netdevsim netdevsim0 netdevsim2: renamed from eth2
+[  852.022025][ T3142] 8021q: adding VLAN 0 to HW filter on device netdevsim2
+[  852.327870][ T3142] netdevsim netdevsim0 netdevsim3: renamed from eth3
+[  852.484300][ T3142] 8021q: adding VLAN 0 to HW filter on device netdevsim3
+[  856.758437][ T3131] netdevsim netdevsim1 netdevsim0: renamed from eth0
+[  856.959002][ T3131] 8021q: adding VLAN 0 to HW filter on device netdevsim0
+[  857.306760][ T3131] netdevsim netdevsim1 netdevsim1: renamed from eth1
+[  857.547133][ T3131] 8021q: adding VLAN 0 to HW filter on device netdevsim1
+[  858.282130][ T3131] netdevsim netdevsim1 netdevsim2: renamed from eth2
+[  858.403708][ T3131] 8021q: adding VLAN 0 to HW filter on device netdevsim2
+[  858.782981][ T3131] netdevsim netdevsim1 netdevsim3: renamed from eth3
+[  859.357991][ T3131] 8021q: adding VLAN 0 to HW filter on device netdevsim3
+[  863.574430][ T3130] netdevsim netdevsim3 netdevsim0: renamed from eth0
+[  864.101360][ T3130] 8021q: adding VLAN 0 to HW filter on device netdevsim0
+[  864.421383][ T3130] netdevsim netdevsim3 netdevsim1: renamed from eth1
+[  864.875619][ T3130] 8021q: adding VLAN 0 to HW filter on device netdevsim1
+[  865.221284][ T3130] netdevsim netdevsim3 netdevsim2: renamed from eth2
+[  866.272110][ T3130] 8021q: adding VLAN 0 to HW filter on device netdevsim2
+[  867.387059][ T3130] netdevsim netdevsim3 netdevsim3: renamed from eth3
+[  867.721753][ T3130] 8021q: adding VLAN 0 to HW filter on device netdevsim3
+[  868.928157][ T3133] 8021q: adding VLAN 0 to HW filter on device bond0
+[  870.455335][ T3132] 8021q: adding VLAN 0 to HW filter on device bond0
+[  878.391570][ T3129] 8021q: adding VLAN 0 to HW filter on device bond0
+[  880.528176][ T3142] 8021q: adding VLAN 0 to HW filter on device bond0
+[  889.747416][ T3131] 8021q: adding VLAN 0 to HW filter on device bond0
+[  895.436326][ T3130] 8021q: adding VLAN 0 to HW filter on device bond0
+[  946.981752][ T3133] veth0_vlan: entered promiscuous mode
+[  949.307489][ T3133] veth1_vlan: entered promiscuous mode
+[  956.118983][ T3133] veth0_macvtap: entered promiscuous mode
+[  958.066484][ T3133] veth1_macvtap: entered promiscuous mode
+[  958.414945][ T3142] veth0_vlan: entered promiscuous mode
+[  961.284951][ T3142] veth1_vlan: entered promiscuous mode
+[  961.865785][ T3132] veth0_vlan: entered promiscuous mode
+[  963.863624][ T3129] veth0_vlan: entered promiscuous mode
+[  964.968301][ T3132] veth1_vlan: entered promiscuous mode
+[  965.714273][ T3129] veth1_vlan: entered promiscuous mode
+[  966.595401][ T3131] veth0_vlan: entered promiscuous mode
+[  966.622199][ T4804] netdevsim netdevsim2 netdevsim0: set [1, 0] type 2 family 0 port 6081 - 0
+[  967.058746][ T4846] netdevsim netdevsim2 netdevsim1: set [1, 0] type 2 family 0 port 6081 - 0
+[  967.064532][ T4846] netdevsim netdevsim2 netdevsim2: set [1, 0] type 2 family 0 port 6081 - 0
+[  967.208559][ T3130] veth0_vlan: entered promiscuous mode
+[  967.242801][ T4846] netdevsim netdevsim2 netdevsim3: set [1, 0] type 2 family 0 port 6081 - 0
+[  968.906407][ T3130] veth1_vlan: entered promiscuous mode
+[  969.098438][ T3131] veth1_vlan: entered promiscuous mode
+[  969.622252][ T3142] veth0_macvtap: entered promiscuous mode
+[  970.977282][ T3142] veth1_macvtap: entered promiscuous mode
+[  971.568804][ T3132] veth0_macvtap: entered promiscuous mode
+[  971.893812][ T3129] veth0_macvtap: entered promiscuous mode
+[  972.443425][ T3132] veth1_macvtap: entered promiscuous mode
+[  972.876596][ T3129] veth1_macvtap: entered promiscuous mode
+[  973.991790][ T3133] soft_limit_in_bytes is deprecated and will be removed. Please report your usecase to linux-mm@kvack.org if you depend on this functionality.
+[  974.586176][ T3131] veth0_macvtap: entered promiscuous mode
+[  974.727179][ T3130] veth0_macvtap: entered promiscuous mode
+[  976.092690][ T3131] veth1_macvtap: entered promiscuous mode
+[  976.233504][ T3130] veth1_macvtap: entered promiscuous mode
+[  977.450454][   T13] netdevsim netdevsim0 netdevsim0: set [1, 0] type 2 family 0 port 6081 - 0
+[  977.456356][   T13] netdevsim netdevsim0 netdevsim1: set [1, 0] type 2 family 0 port 6081 - 0
+[  977.878777][   T13] netdevsim netdevsim0 netdevsim2: set [1, 0] type 2 family 0 port 6081 - 0
+[  978.348861][ T3148] netdevsim netdevsim0 netdevsim3: set [1, 0] type 2 family 0 port 6081 - 0
+[  978.782880][ T3137] netdevsim netdevsim5 netdevsim0: set [1, 0] type 2 family 0 port 6081 - 0
+[  979.122834][   T13] netdevsim netdevsim5 netdevsim1: set [1, 0] type 2 family 0 port 6081 - 0
+[  980.062756][   T13] netdevsim netdevsim5 netdevsim2: set [1, 0] type 2 family 0 port 6081 - 0
+[  980.067418][   T13] netdevsim netdevsim5 netdevsim3: set [1, 0] type 2 family 0 port 6081 - 0
+[  981.495462][   T13] netdevsim netdevsim4 netdevsim0: set [1, 0] type 2 family 0 port 6081 - 0
+[  981.732642][   T13] netdevsim netdevsim4 netdevsim1: set [1, 0] type 2 family 0 port 6081 - 0
+[  981.738951][   T13] netdevsim netdevsim4 netdevsim2: set [1, 0] type 2 family 0 port 6081 - 0
+[  982.271177][ T3974] netdevsim netdevsim4 netdevsim3: set [1, 0] type 2 family 0 port 6081 - 0
+[  984.378773][ T3138] netdevsim netdevsim1 netdevsim0: set [1, 0] type 2 family 0 port 6081 - 0
+[  984.662692][ T3138] netdevsim netdevsim1 netdevsim1: set [1, 0] type 2 family 0 port 6081 - 0
+[  984.666713][ T3138] netdevsim netdevsim1 netdevsim2: set [1, 0] type 2 family 0 port 6081 - 0
+[  984.682285][ T3138] netdevsim netdevsim1 netdevsim3: set [1, 0] type 2 family 0 port 6081 - 0
+[  985.555139][ T3974] netdevsim netdevsim3 netdevsim0: set [1, 0] type 2 family 0 port 6081 - 0
+[  986.434849][ T1987] netdevsim netdevsim3 netdevsim1: set [1, 0] type 2 family 0 port 6081 - 0
+[  986.443205][ T1987] netdevsim netdevsim3 netdevsim2: set [1, 0] type 2 family 0 port 6081 - 0
+[  986.446059][ T1987] netdevsim netdevsim3 netdevsim3: set [1, 0] type 2 family 0 port 6081 - 0
+[ 1447.422719][ T5527] kvm [5527]: VCPU exit error -95
+[ 1447.728864][ T5527] kvm [5527]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 1447.878213][ T5527] kvm [5527]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 1478.392971][ T5585] kvm [5585]: VCPU exit error -95
+[ 1478.428105][ T5585] kvm [5585]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 1478.482688][ T5585] kvm [5585]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 2269.801517][ T6671] kvm [6671]: VCPU exit error -95
+[ 2269.815492][ T6671] kvm [6671]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 2269.818250][ T6671] kvm [6671]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 2391.378849][ T6866] kvm [6866]: VCPU exit error -95
+[ 2391.518105][ T6866] kvm [6866]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 2391.548619][ T6866] kvm [6866]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 2391.655397][ T6871] kvm [6871]: VCPU exit error -95
+[ 2391.716108][ T6871] kvm [6871]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 2391.751224][ T6871] kvm [6871]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 2555.283472][ T7133] kvm [7133]: VCPU exit error -95
+[ 2555.327370][ T7133] kvm [7133]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 2555.374726][ T7133] kvm [7133]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 2656.983124][ T7286] kvm [7286]: VCPU exit error -95
+[ 2656.988728][ T7286] kvm [7286]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 2657.018079][ T7286] kvm [7286]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 2806.382101][ T7501] kvm [7501]: VCPU exit error -95
+[ 2806.443937][ T7501] kvm [7501]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 2806.494173][ T7501] kvm [7501]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 3168.443059][ T8056] kvm [8056]: VCPU exit error -95
+[ 3168.488698][ T8056] kvm [8056]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 3168.534752][ T8056] kvm [8056]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 3169.257891][ T8056] kvm [8056]: VCPU exit error -95
+[ 3169.348090][ T8056] kvm [8056]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 3169.415345][ T8056] kvm [8056]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 4392.578121][ T9831] kvm [9831]: VCPU exit error -95
+[ 4392.976692][ T9831] kvm [9831]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 4393.081946][ T9831] kvm [9831]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 4482.872904][ T9968] kvm [9968]: VCPU exit error -95
+[ 4482.901460][ T9968] kvm [9968]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 4482.971794][ T9968] kvm [9968]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 4743.118098][T10340] kvm [10340]: VCPU exit error -95
+[ 4743.157517][T10340] kvm [10340]: SEPC=0x0 SSTATUS=0x200004520 HSTATUS=0x2002001c0
+[ 4743.214722][T10340] kvm [10340]: SCAUSE=0x14 STVAL=0x0 HTVAL=0x0 HTINST=0x0
+[ 4743.569287][    C0] ------------[ cut here ]------------
+[ 4743.570008][    C0] WARNING: arch/riscv/kvm/vcpu_sbi_sta.c:49 at kvm_riscv_vcpu_record_steal_time+0x10ce/0x15e4, CPU#0: syz.2.1006/10340
+[ 4743.573502][    C0] Modules linked in:
+[ 4743.576442][    C0] CPU: 0 UID: 0 PID: 10340 Comm: syz.2.1006 Tainted: G        W           7.1.0-rc1 #1 PREEMPT 
+[ 4743.577485][    C0] Tainted: [W]=WARN
+[ 4743.577670][    C0] Hardware name: riscv-virtio,qemu (DT)
+[ 4743.578138][    C0] epc : kvm_riscv_vcpu_record_steal_time+0x10ce/0x15e4
+[ 4743.578894][    C0]  ra : kvm_riscv_vcpu_record_steal_time+0x10ce/0x15e4
+[ 4743.579549][    C0] epc : ffffffff8013af8e ra : ffffffff8013af8e sp : ff200000023e7970
+[ 4743.579882][    C0]  gp : ffffffff8a395420 tp : ff60000084e98000 t0 : 0000000000000000
+[ 4743.580197][    C0]  t1 : ffebffff101ff1a1 t2 : 0000000200000022 s0 : ff200000023e7aa0
+[ 4743.580498][    C0]  s1 : ffffffffffff8000 a0 : 0000000000000006 a1 : ff60000000000000
+[ 4743.580798][    C0]  a2 : 0000000000080000 a3 : ffffffff8013af8e a4 : ff20000006769e80
+[ 4743.581093][    C0]  a5 : 000000000000fe80 a6 : 0000000000000003 a7 : ff60000080ff8d0b
+[ 4743.581406][    C0]  s2 : ff600000b3db0000 s3 : ff200000023e7a20 s4 : ff600000b3db27e0
+[ 4743.581720][    C0]  s5 : ff600000b3db27d8 s6 : 1fe400000047cf34 s7 : 1fec0000167b64fb
+[ 4743.582021][    C0]  s8 : ff60000000000000 s9 : ff60000000000000 s10: 000ffffffffffff8
+[ 4743.582322][    C0]  s11: 1fec0000167b64fc t3 : ee58c1be00000000 t4 : ffebffff101ff1a1
+[ 4743.582611][    C0]  t5 : ffebffff101ff1a2 t6 : 0000000000000002 ssp : 0000000000000000
+[ 4743.582903][    C0] status: 0000000200000120 badaddr: ffffffff8013af8e cause: 0000000000000003
+[ 4743.583339][    C0] [<ffffffff8013af8e>] kvm_riscv_vcpu_record_steal_time+0x10ce/0x15e4
+[ 4743.584299][    C0] [<ffffffff80121738>] kvm_arch_vcpu_ioctl_run+0x16e8/0x3214
+[ 4743.584792][    C0] [<ffffffff800da992>] kvm_vcpu_ioctl+0x532/0x13ce
+[ 4743.585386][    C0] [<ffffffff80d45d34>] __riscv_sys_ioctl+0x180/0x1e4
+[ 4743.585999][    C0] [<ffffffff80078faa>] syscall_handler+0x94/0x118
+[ 4743.586492][    C0] [<ffffffff866fa9ee>] do_trap_ecall_u+0x43e/0x5de
+[ 4743.586941][    C0] [<ffffffff867267fa>] handle_exception+0x15e/0x16a
+[ 4743.589071][    C0] Kernel panic - not syncing: kernel: panic_on_warn set ...
+[ 4743.590507][    C0] CPU: 0 UID: 0 PID: 10340 Comm: syz.2.1006 Tainted: G        W           7.1.0-rc1 #1 PREEMPT 
+[ 4743.591134][    C0] Tainted: [W]=WARN
+[ 4743.591280][    C0] Hardware name: riscv-virtio,qemu (DT)
+[ 4743.591488][    C0] Call Trace:
+[ 4743.591653][    C0] [<ffffffff8007c914>] dump_backtrace+0x2e/0x3c
+[ 4743.592220][    C0] [<ffffffff800032ce>] show_stack+0x30/0x3c
+[ 4743.592619][    C0] [<ffffffff80060fa0>] dump_stack_lvl+0x10c/0x1a2
+[ 4743.593226][    C0] [<ffffffff80061052>] dump_stack+0x1c/0x24
+[ 4743.593806][    C0] [<ffffffff80003afc>] vpanic+0x362/0x7b2
+[ 4743.594206][    C0] [<ffffffff80003fec>] trace_suspend_resume+0x0/0x418
+[ 4743.594651][    C0] [<ffffffff80155600>] check_panic_on_warn+0xc0/0xe4
+[ 4743.595129][    C0] [<ffffffff80155b0c>] __warn+0x348/0x694
+[ 4743.595529][    C0] [<ffffffff8665bd98>] __report_bug+0x1f4/0x322
+[ 4743.596063][    C0] [<ffffffff8665c2e8>] report_bug+0xee/0x2be
+[ 4743.596560][    C0] [<ffffffff8007b8e0>] handle_break+0x134/0x32a
+[ 4743.597060][    C0] [<ffffffff866fa398>] do_trap_break+0x228/0x440
+[ 4743.597702][    C0] [<ffffffff867267fa>] handle_exception+0x15e/0x16a
+[ 4743.598333][    C0] [<ffffffff8013af8e>] kvm_riscv_vcpu_record_steal_time+0x10ce/0x15e4
+[ 4743.598956][    C0] [<ffffffff80121738>] kvm_arch_vcpu_ioctl_run+0x16e8/0x3214
+[ 4743.599457][    C0] [<ffffffff800da992>] kvm_vcpu_ioctl+0x532/0x13ce
+[ 4743.600064][    C0] [<ffffffff80d45d34>] __riscv_sys_ioctl+0x180/0x1e4
+[ 4743.600674][    C0] [<ffffffff80078faa>] syscall_handler+0x94/0x118
+[ 4743.601161][    C0] [<ffffffff866fa9ee>] do_trap_ecall_u+0x43e/0x5de
+[ 4743.601548][    C0] [<ffffffff867267fa>] handle_exception+0x15e/0x16a
+[ 4743.602663][    C0] SMP: stopping secondary CPUs
