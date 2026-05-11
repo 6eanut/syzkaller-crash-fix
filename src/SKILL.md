@@ -154,22 +154,231 @@ Common fix categories for KVM bugs:
 
 ---
 
-### Step 4: Apply Fix & Generate Patch
+### Step 4: Apply Fix + Fixes Tag + Commit + Generate Patch
 
 1. **Edit** the kernel source file(s) at `{kernel_path}` using the Edit tool
 2. **Verify the fix** using the `code-reviewer` agent (`subagent_type: "everything-claude-code:code-reviewer"`) to review the changes
-3. **Commit** in the kernel repo:
+3. **Generate Fixes tag via `git blame`**:
+
+   Determine the buggy line range(s) from the root cause analysis. Typically this is the line(s)
+   containing the buggy condition or operation (identified in Step 3).
+
+   For each buggy (file, start_line, end_line) pair, run:
    ```bash
    cd {kernel_path}
-   git add <modified_file>
-   git commit -m "<descriptive message>"
+   git blame -L <start>,<end> --porcelain <file> 2>/dev/null | \
+     awk '/^[0-9a-f]{40}/ {print $1}' | sort -u | while read hash; do
+     git log --oneline -1 "$hash" | \
+       sed 's/^\([0-9a-f]\{12\}\)[0-9a-f]* \(.*\)/Fixes: \1 ("\2")/'
+   done
    ```
-4. **Generate patch**:
+
+   **Edge cases:**
+   - If `-L` range exceeds file length, `git blame` errors. Validate with `wc -l <file>` first.
+   - If file is newly added (no blame history), skip Fixes tag and warn.
+   - Multiple lines may blame different commits; use `sort -u` and generate one `Fixes:` line per commit.
+   - Collect the Fixes tag lines — they go into the commit message body.
+
+4. **Save the commit message to a temp file** (for reuse across fix iterations):
+
+   Draft a commit message following kernel conventions:
+   - **Subject**: `<subsystem>: <short description>` (under 70 chars)
+   - **Body**: Explain the root cause, the fix, and why this approach was chosen
+   - **Fixes tag**: One or more `Fixes:` lines identifying the commits that introduced the bug
+
+   ```bash
+   cat > /tmp/syz-fix-commit-msg.txt << 'CMEOF'
+   <subsystem>: <short description>
+
+   <Longer description of the root cause and fix rationale.>
+
+   Fixes: <12-char_abbrev_hash> ("<commit_title>")
+   CMEOF
+   ```
+
+5. **Commit** in the kernel repo:
    ```bash
    cd {kernel_path}
-   git format-patch -1
+   git add <modified_file(s)>
+   git commit -F /tmp/syz-fix-commit-msg.txt
    ```
-5. **Report results**: Print the patch file path, the commit summary, and a brief explanation of the fix
+
+6. **Generate patch**:
+   ```bash
+   cd {kernel_path}
+   git format-patch -1 -o /tmp/ --force
+   ```
+   Note the patch file path (e.g., `/tmp/0001-*.patch`) — remember it in your context for Steps 5 and 6.
+
+   > **Important:** Bash variables do NOT persist between tool calls. Remember the patch file path, ARCH, commit message, and iteration counts in your own context (as you reason about next steps), not in shell variables.
+
+---
+
+### Step 5: checkpatch.pl Validation
+
+Run the Linux kernel's coding style checker on the generated patch.
+
+1. **Locate the patch file** (remembered from Step 4). Find it if forgotten:
+   ```bash
+   ls -t /tmp/*.patch 2>/dev/null | head -1
+   ```
+
+2. **Run checkpatch.pl**:
+   ```bash
+   cd {kernel_path}
+   ./scripts/checkpatch.pl <patch_file> || true
+   ```
+
+3. **Parse and report results**:
+
+   | Severity | Meaning | Action |
+   |----------|---------|--------|
+   | `ERROR` | Must fix | **Blocking** — fix required |
+   | `WARNING` | Must fix | **Blocking** — fix required |
+   | `CHECK` | Style suggestion | **Non-blocking** — fix if trivial |
+
+4. **On failure** (any `ERROR` or `WARNING` present):
+
+   Track iteration count in your own context (max 3). For each iteration:
+   
+   a. Report all ERROR and WARNING issues to the user
+   b. Undo the commit while keeping changes staged:
+      ```bash
+      cd {kernel_path}
+      git reset --soft HEAD~1
+      ```
+   c. Fix the source code based on checkpatch output (fix spacing, line length, etc.)
+   d. Re-stage and recommit using the saved commit message:
+      ```bash
+      cd {kernel_path}
+      git add <modified_file(s)>
+      git commit -F /tmp/syz-fix-commit-msg.txt
+      ```
+   e. Regenerate the patch:
+      ```bash
+      cd {kernel_path}
+      git format-patch -1 -o /tmp/ --force
+      ```
+   f. Re-run checkpatch on the new patch
+   
+   If after 3 iterations issues remain, report them and ask the user whether to proceed.
+
+5. **On success** (exit 0 or only CHECK notes):
+   Report that checkpatch.pl passed cleanly and proceed to Step 6.
+
+---
+
+### Step 6: Compile Verification
+
+Verify the fix compiles without errors.
+
+1. **Detect architecture** (in priority order):
+
+   Run these commands — **remember the result in your context** (bash variables don't persist):
+
+   ```bash
+   # Priority 1: machineInfo0 QEMU binary
+   if [ -f "{crash_path}/machineInfo0" ]; then
+       grep -m1 -oP 'qemu-system-\K\S+' "{crash_path}/machineInfo0" 2>/dev/null || true
+   fi
+   ```
+   If found, map: `x86_64|i386` → `x86`, `aarch64` → `arm64`, `riscv64` → `riscv`,
+   `arm` → `arm`, `s390x` → `s390`, `ppc64*|ppc64le` → `powerpc`, `loongarch64` → `loongarch`.
+
+   If QEMU binary not found, try the existing `.config`:
+   ```bash
+   grep -q 'CONFIG_X86=y'       "{kernel_path}/.config" 2>/dev/null && echo "x86"
+   grep -q 'CONFIG_ARM64=y'     "{kernel_path}/.config" 2>/dev/null && echo "arm64"
+   grep -q 'CONFIG_RISCV=y'     "{kernel_path}/.config" 2>/dev/null && echo "riscv"
+   ```
+   (Similarly for `ARM`, `S390`, `PPC64`, `LOONGARCH`.)
+
+   If still unknown, fall back to `uname -m`:
+   ```bash
+   uname -m
+   ```
+   Then map: `x86_64|i[3-6]86` → `x86`, `aarch64` → `arm64`, `riscv64` → `riscv`, etc.
+
+   **Cross-compilation check:** If the host architecture differs from the target ARCH,
+   warn the user that cross-compilation may be needed. If no cross-compiler is found
+   (e.g., `aarch64-linux-gnu-gcc --version` fails), skip Step 6 and proceed to the output
+   with a warning.
+
+2. **Backup existing `.config`** (if any):
+   ```bash
+   if [ -f "{kernel_path}/.config" ]; then
+       cp "{kernel_path}/.config" "{kernel_path}/.config.skill-backup"
+   fi
+   ```
+   > Note: If a previous `.config.skill-backup` exists, it will be overwritten. This is
+   > acceptable since we only need the most recent config.
+
+3. **Configure and build**:
+
+   Determine the correct defconfig target — remember the ARCH value in your context:
+   - `x86` architecture → `x86_64_defconfig`
+   - All others → `defconfig`
+
+   ```bash
+   cd {kernel_path}
+   make ARCH=<arch> <defconfig_target>
+   
+   # Use 1/5 of available cores (min 1) to avoid starving the host
+   CORES=$(( $(nproc) / 5 ))
+   CORES=$(( CORES > 0 ? CORES : 1 ))
+   make ARCH=<arch> -j$CORES
+   ```
+
+4. **On build failure**:
+
+   Track iteration count in your own context (max 3, independent of checkpatch counter).
+
+   For each iteration:
+   a. Report the first 20 lines of compilation errors
+   b. Undo the commit:
+      ```bash
+      cd {kernel_path}
+      git reset --soft HEAD~1
+      ```
+   c. Fix the source code based on compiler output
+   d. Re-stage and recommit using the saved commit message:
+      ```bash
+      cd {kernel_path}
+      git add <modified_file(s)>
+      git commit -F /tmp/syz-fix-commit-msg.txt
+      ```
+   e. Regenerate the patch:
+      ```bash
+      cd {kernel_path}
+      git format-patch -1 -o /tmp/ --force
+      ```
+   f. **Re-run checkpatch validation only** (re-run Step 5's checkpatch command, NOT
+      the full undo-recommit loop — the commit is already undone by Step 6's own reset)
+   g. Re-run `make` (this step)
+   
+   If after 3 iterations the build still fails:
+   - Restore the original `.config`:
+     ```bash
+     if [ -f "{kernel_path}/.config.skill-backup" ]; then
+         mv "{kernel_path}/.config.skill-backup" "{kernel_path}/.config"
+     fi
+     ```
+   - Report the remaining errors and stop.
+
+5. **On build success**:
+
+   Restore the original `.config`:
+   ```bash
+   if [ -f "{kernel_path}/.config.skill-backup" ]; then
+       mv "{kernel_path}/.config.skill-backup" "{kernel_path}/.config"
+   fi
+   ```
+
+6. **Proceed to output.**
+
+---
+
+## Troubleshooting
 
 ---
 
@@ -182,9 +391,15 @@ Common fix categories for KVM bugs:
 - **Conflicting agent findings**: Use sequential-thinking to reconcile differences.
 - **Complex fixes**: If a fix touches >3 files or >50 lines, reconsider and seek a simpler approach.
 - **Missing crash files**: If any of the 4 required files is missing, report an error and stop.
+- **checkpatch.pl not found**: The kernel tree may not have `scripts/checkpatch.pl`. Skip Step 5 with a warning.
+- **Cross-compilation needed**: If target ARCH differs from host, and required cross-compiler is missing,
+  skip Step 6 with a warning and report the generated patch for manual compilation.
+- **Fix loop exhaustion**: If checkpatch or compile loops reach max iterations, report remaining issues
+  and ask the user how to proceed.
 
 ## Output
 
 On success, the skill produces:
-1. A `.patch` file in the kernel source root (from `git format-patch -1`)
-2. A summary of the root cause and the fix applied
+1. A `.patch` file (generated by `git format-patch -1`)
+2. A committed fix with proper `Fixes:` tag in the kernel source tree
+3. A summary of the root cause, fix applied, and validation results
